@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Manual de los programas en Python para la Casio fx-9860GIII del curso Procesos Industriales 2026-2.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
+<title>Manual PI fx-9860GIII</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=VT323&display=swap">
+<style>
+:root{
+  --paper:#F2F5F7; --surface:#FFFFFF; --ink:#15202B; --muted:#58656F;
+  --rule:#D2DBE2; --rule-strong:#15202B;
+  --accent:#23608F; --sky:#D3E8F6; --sky-ink:#174568;
+  --lcd:#CFD8C9; --lcd-ink:#18221A; --bezel:#1C2632;
+  --samp-bg:#DEE5D9; --samp-ink:#1D2A20;
+  --key:#FFFFFF; --key-ink:#15202B; --key-edge:#B4BFC8;
+  --code-bg:#E4EAEF;
+  --warn-bg:#F8E9D6; --warn-ink:#6E3A0C; --warn-tag:#B8671F;
+  --display:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --pixel:"VT323","Cascadia Mono",Consolas,"Courier New",monospace;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E141A; --surface:#141C24; --ink:#E1E8EE; --muted:#95A3AF;
+    --rule:#26323D; --rule-strong:#C9D3DB;
+    --accent:#8BC0E8; --sky:#17324A; --sky-ink:#C4E3F8;
+    --lcd:#A9B5A3; --lcd-ink:#101812; --bezel:#05090D;
+    --samp-bg:#22302A; --samp-ink:#C8D9C0;
+    --key:#1B2630; --key-ink:#E1E8EE; --key-edge:#3A4B59;
+    --code-bg:#1B2630;
+    --warn-bg:#2B1F12; --warn-ink:#F0C592; --warn-tag:#D08A45;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E141A; --surface:#141C24; --ink:#E1E8EE; --muted:#95A3AF;
+  --rule:#26323D; --rule-strong:#C9D3DB;
+  --accent:#8BC0E8; --sky:#17324A; --sky-ink:#C4E3F8;
+  --lcd:#A9B5A3; --lcd-ink:#101812; --bezel:#05090D;
+  --samp-bg:#22302A; --samp-ink:#C8D9C0;
+  --key:#1B2630; --key-ink:#E1E8EE; --key-edge:#3A4B59;
+  --code-bg:#1B2630;
+  --warn-bg:#2B1F12; --warn-ink:#F0C592; --warn-tag:#D08A45;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+*{box-sizing:border-box}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.6;
+  margin:0; padding-inline:20px; padding-block:0 72px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent); text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:2px}
+h1,h2,h3{font-family:var(--display); font-stretch:82%; text-wrap:balance; line-height:1.15; margin:0}
+h2{font-size:1.7rem; font-weight:760; letter-spacing:-.005em}
+h3{font-size:1.18rem; font-weight:700}
+h2,h3{scroll-margin-top:20px}
+p{margin:0; max-width:68ch}
+ul,ol{margin:0; padding-left:1.3em; max-width:68ch; display:grid; gap:.35em}
+strong{font-weight:700}
+
+/* masthead */
+.mast{max-width:1120px; margin:0 auto; padding-block:48px 36px; border-bottom:1.5px solid var(--rule-strong);
+  display:grid; gap:28px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){ .mast{grid-template-columns:minmax(0,1fr) auto; align-items:end} }
+.eyebrow{font-family:var(--display); font-stretch:90%; font-weight:600; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.mast h1{font-size:clamp(2.3rem,1.6rem + 2.8vw,3.6rem); font-weight:800; letter-spacing:-.015em; margin-top:10px}
+.mast h1 span{display:block; font-weight:560; font-size:.5em; letter-spacing:0; color:var(--muted); margin-top:6px}
+.lede{margin-top:16px; font-size:1.08rem; color:var(--ink)}
+.stamp{display:grid; gap:10px; justify-items:start}
+.stamp dl{margin:0; display:grid; grid-template-columns:auto auto; gap:2px 14px; font-size:.9rem}
+.stamp dt{color:var(--muted)}
+.stamp dd{margin:0; font-variant-numeric:tabular-nums}
+
+/* calculator screen */
+.screen{background:var(--bezel); padding:9px; border-radius:9px; display:inline-block; max-width:100%}
+.lcd{font-family:var(--pixel); font-size:21px; line-height:1.02; margin:0; white-space:pre;
+  background:var(--lcd); color:var(--lcd-ink); padding:9px 11px; border-radius:3px;
+  min-width:21ch; box-shadow:inset 0 1px 3px rgba(0,0,0,.18); overflow-x:auto}
+.screens{display:flex; flex-wrap:wrap; gap:14px}
+.screens figure{margin:0; display:grid; gap:6px}
+figcaption{font-size:.82rem; color:var(--muted)}
+
+/* layout */
+.wrap{max-width:1120px; margin:0 auto; display:grid; gap:36px; padding-top:32px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:1040px){
+  .wrap{grid-template-columns:220px minmax(0,1fr); gap:56px}
+  .toc{position:sticky; top:24px; align-self:start; max-height:calc(100vh - 48px); overflow:auto}
+}
+.toc h2{font-size:.78rem; font-stretch:90%; font-weight:650; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.toc ol{list-style:none; padding:0; margin-top:10px; display:grid; gap:2px; max-width:none}
+@media (min-width:560px) and (max-width:1039px){ .toc ol{grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px} }
+.toc a{display:grid; grid-template-columns:2ch 1fr; gap:10px; padding:5px 0; text-decoration:none; color:var(--ink); font-size:.95rem; line-height:1.3}
+.toc a span{font-family:var(--display); font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--accent)}
+main{max-width:790px; display:grid; gap:64px; min-width:0}
+section{display:grid; gap:18px; min-width:0}
+section > h2{display:flex; gap:14px; align-items:baseline; padding-bottom:10px; border-bottom:1px solid var(--rule)}
+.num{color:var(--accent); font-variant-numeric:tabular-nums; min-width:1.4ch}
+.sub{display:grid; gap:14px; margin-top:12px}
+.sub h3 .num{margin-right:8px}
+
+/* inline elements */
+kbd{font-family:var(--display); font-stretch:88%; font-weight:650; font-size:.8em; line-height:1;
+  display:inline-block; padding:.28em .5em .24em; border:1px solid var(--key-edge); border-bottom-width:2.5px;
+  border-radius:5px; background:var(--key); color:var(--key-ink); white-space:nowrap; vertical-align:.08em; letter-spacing:.02em}
+kbd.exe{background:var(--sky); color:var(--sky-ink); border-color:var(--accent)}
+samp{font-family:var(--mono); font-size:.84em; background:var(--samp-bg); color:var(--samp-ink); padding:.06em .36em; border-radius:3px; white-space:nowrap}
+code{font-family:var(--mono); font-size:.84em; background:var(--code-bg); padding:.06em .36em; border-radius:3px; overflow-wrap:anywhere}
+.v{font-family:var(--mono); font-size:.9em; font-weight:600; white-space:nowrap}
+.seq{line-height:2}
+.seq .d{color:var(--muted); margin:0 .3em}
+.hint{color:var(--muted); font-size:.92em}
+
+pre.cmd{margin:0; background:var(--code-bg); padding:12px 14px; border-radius:6px; overflow-x:auto}
+pre.cmd code{background:none; padding:0; font-size:.9rem}
+
+/* tables */
+.tbl{overflow-x:auto; min-width:0}
+table{border-collapse:collapse; width:100%; font-size:.94rem; font-variant-numeric:tabular-nums}
+th{font-family:var(--display); font-stretch:90%; font-weight:650; font-size:.74rem; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); text-align:left; padding:0 14px 8px 0; border-bottom:1.5px solid var(--rule-strong); white-space:nowrap}
+td{padding:9px 14px 9px 0; border-bottom:1px solid var(--rule); vertical-align:top}
+td:last-child,th:last-child{padding-right:0}
+td.k{white-space:nowrap}
+
+/* programs */
+.progs{display:grid; gap:0 28px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.prog{border-top:1.5px solid var(--rule-strong); padding-top:12px; padding-bottom:14px; display:grid; gap:6px; align-content:start}
+.prog h3{font-family:var(--mono); font-stretch:100%; font-size:1.05rem; font-weight:700}
+.prog p{font-size:.95rem}
+.prog .use{font-size:.82rem; color:var(--muted)}
+
+/* callouts */
+.aviso{background:var(--warn-bg); color:var(--warn-ink); padding:12px 16px; border-radius:4px; display:grid; gap:4px; max-width:68ch}
+.aviso b{font-family:var(--pixel); font-weight:400; font-size:1.25rem; line-height:1; color:var(--warn-tag); letter-spacing:.04em}
+.aviso p{color:var(--warn-ink)}
+.box{background:var(--surface); border:1px solid var(--rule); border-radius:6px; padding:16px 18px; display:grid; gap:10px}
+.box h3{font-size:1rem}
+.formulas{display:grid; gap:4px 28px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); list-style:none; padding:0; max-width:none}
+.formulas li{font-variant-numeric:tabular-nums}
+.split{display:grid; gap:20px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){ .split{grid-template-columns:auto minmax(0,1fr); align-items:start} }
+
+footer{max-width:1120px; margin:72px auto 0; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:.85rem}
+
+.sub > h3{margin-top:6px}
+blockquote{margin:0; padding:10px 16px; border-left:3px solid var(--accent); background:var(--surface); max-width:68ch}
+li > .screen, li > .screens, li > .tbl, li > pre.cmd{margin-block:8px}
+li > p{margin-top:6px}
+section > *, .sub > *, li{min-width:0}
+samp.w{white-space:normal; overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div>
+    <p class="eyebrow">Procesos Industriales · Universidad de Lima · 2026-2</p>
+    <h1>Manual PI <span>Programas en Python para la Casio fx-9860GIII</span></h1>
+    <p class="lede">Programas en Python que resuelven ejercicios del curso con las fórmulas del formulario y las tablas del curso (Çengel, edición antigua). Para repasar antes de una evaluación están también las hojas de una página de <code>docs/hojas/</code>.</p>
+  </div>
+  <div class="stamp">
+    <div class="screen" aria-label="Primera línea del menú de util en la calculadora"><pre class="lcd">PI v0.10 2026-12-09</pre></div>
+    <dl>
+      <dt>Versión</dt><dd>PI v0.10 · 9-dic-2026</dd>
+      <dt>Programas</dt><dd>refrig · prop · rankine · psicro · aire · secado · evap · combus · bombeo · perdida · intercam · pared · util</dd>
+      <dt>Archivos</dt><dd>122 en la raíz</dd>
+    </dl>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="toc" aria-label="Contenido"><h2>Contenido</h2><ol><li><a href="#s1"><span>1</span>Qué incluye</a></li><li><a href="#s2"><span>2</span>Instalación y actualización</a></li><li><a href="#s3"><span>3</span>Uso general (todos los programas)</a></li><li><a href="#s4"><span>4</span>refrig: ciclo de refrigeración con R-134a</a></li><li><a href="#s5"><span>5</span>prop: propiedades de R-134a y agua</a></li><li><a href="#s6"><span>6</span>rankine: ciclo Rankine con agua</a></li><li><a href="#s7"><span>7</span>psicro: aire húmedo</a></li><li><a href="#s8"><span>8</span>aire: balances de aire húmedo</a></li><li><a href="#s9"><span>9</span>secado: secador continuo con aire caliente</a></li><li><a href="#s10"><span>10</span>evap: evaporadores</a></li><li><a href="#s11"><span>11</span>combus: combustión</a></li><li><a href="#s12"><span>12</span>bombeo: pérdidas de carga y potencia de una bomba</a></li><li><a href="#s13"><span>13</span>perdida: informe del LB5</a></li><li><a href="#s14"><span>14</span>intercam: intercambiadores de calor</a></li><li><a href="#s15"><span>15</span>pared: paredes en serie</a></li><li><a href="#s16"><span>16</span>util: interpolación, conversiones, DTML y raíces</a></li><li><a href="#s17"><span>17</span>En la evaluación</a></li><li><a href="#s18"><span>18</span>Solución de problemas</a></li><li><a href="#s19"><span>19</span>Práctica en el emulador</a></li><li><a href="#s20"><span>20</span>Documentos relacionados</a></li></ol></nav>
+  <main>
+    <div class="box"><h3>Cómo leer este manual</h3><ul><li><samp>texto así</samp>: lo que aparece en la pantalla de la calculadora.</li><li>En las secuencias, <samp>·</samp> separa entradas y cada entrada termina con <kbd class="exe">EXE</kbd>. "<kbd class="exe">EXE</kbd>" solo significa pulsar <kbd class="exe">EXE</kbd> sin escribir nada.</li></ul></div>
+<section id="s1">
+<h2><span class="num">1</span><span>Qué incluye</span></h2>
+<div class="tbl"><table>
+<thead><tr><th>Programa</th><th>Resuelve</th><th>Útil en</th></tr></thead>
+<tbody>
+<tr><td><code>refrig</code></td><td>Ciclo de refrigeración por compresión de vapor con R-134a: ideal, real con η o real con la T de salida del compresor</td><td>LB1, EE1</td></tr>
+<tr><td><code>prop</code></td><td>Propiedades de R-134a y de agua: saturación, líquido (A.7 para el agua desde 5 MPa), mezcla y vapor sobrecalentado</td><td>LB1, EE1</td></tr>
+<tr><td><code>rankine</code></td><td>Ciclo Rankine ideal o real con agua: η, QA, ṁ, x4, kg/kWh, agua de enfriamiento y calor del combustible</td><td>EE1</td></tr>
+<tr><td><code>psicro</code></td><td>Aire húmedo: H, Hm, HR, h, vH, rocío, bulbo húmedo y saturación, a partir de dos datos</td><td>LB2, EE1, LB3, EE2</td></tr>
+<tr><td><code>aire</code></td><td>Balances de aire húmedo con corrientes A1–A9: caudal, calentar, enfriar, condensar, humidificar, mezcla, derivación y reciclo</td><td>EE1, LB3, EE2 (secado, lado del aire)</td></tr>
+<tr><td><code>secado</code></td><td><code>aire</code> más el secador: humedad del sólido (base húmeda o seca), agua, S1, S2, mAS, V, Vn, calor perdido y T del sólido</td><td>EE1, LB3, EE2</td></tr>
+<tr><td><code>evap</code></td><td>Evaporador simple, con derivación, de doble efecto o con reciclo del concentrado: C, V, S, pérdidas de calor y % de sólidos, con cp de la solución o del sólido</td><td>EE2</td></tr>
+<tr><td><code>combus</code></td><td>Combustión de gases (% mol) o de un análisis en masa, con aire seco o húmedo dado por exceso o por volumen: aire en m³, humos secos (% mol y % masa) y húmedos, kmol de cada gas, volumen de humos a Th y a CN, rocío, O2 teórico, exceso y calor transferido con B1–B3</td><td>EE2</td></tr>
+<tr><td><code>bombeo</code></td><td>Pérdidas de carga en una línea de bombeo (hasta 3 tramos, accesorios, contracciones y expansiones) y potencia de la bomba en kW y HP, con fluido de <kbd>F1</kbd> o a mano y tubería de F2</td><td>Guía 5, LB5 (ejercicio individual)</td></tr>
+<tr><td><code>perdida</code></td><td>Una fila de la tabla del informe del LB5 por lectura: v, Re, G y f teóricos y experimentales</td><td>LB5</td></tr>
+<tr><td><code>intercam</code></td><td>Intercambiadores de calor con líquidos o vapor de agua (A.4 y A.5): calor de cada corriente, pérdidas, un caudal o una T de salida, ΔTML en contracorriente o paralelo, A o U y el largo de los tubos (F2)</td><td>Guía 4 (7 a 12), LB4</td></tr>
+<tr><td><code>pared</code></td><td>Paredes planas, cilíndricas y esféricas en serie (hasta 6 capas, k a mano o de C1 y C2, a la T media o a una T): q, U, la T de cada superficie, el % de cada resistencia y el vapor que se condensa o el R-134a que se evapora (A.4, A.5, A.11)</td><td>Guía 4 (1 a 6)</td></tr>
+<tr><td><code>util</code></td><td>Interpolación simple y doble, conversión de unidades, DTML y raíz de f(x)</td><td>Cualquier tema</td></tr>
+</tbody></table></div>
+<p><strong>Archivos en la calculadora</strong> (122, todos en la raíz de la memoria):</p>
+<div class="tbl"><table>
+<thead><tr><th>Tipo</th><th>Archivos</th><th>Para qué</th></tr></thead>
+<tbody>
+<tr><td>Programas</td><td><code>refrig.py</code>, <code>prop.py</code>, <code>rankine.py</code>, <code>psicro.py</code>, <code>aire.py</code>, <code>secado.py</code>, <code>evap.py</code>, <code>combus.py</code>, <code>bombeo.py</code>, <code>perdida.py</code>, <code>intercam.py</code>, <code>pared.py</code>, <code>util.py</code></td><td>Los que ejecutas</td></tr>
+<tr><td>Librerías</td><td><code>zu.py</code> (pantalla y entrada), <code>zt.py</code> (consulta de tablas), <code>zref.py</code> (fórmulas del ciclo de refrigeración), <code>zrank.py</code> (fórmulas del ciclo Rankine), <code>zpsy.py</code> (aire húmedo), <code>zaire.py</code> (balances de aire), <code>zaui.py</code> (pantallas de las corrientes de <code>aire</code> y <code>secado</code>), <code>zsec.py</code> (balances del secador), <code>zevap.py</code> (balances de los evaporadores), <code>zeui.py</code> (entradas y pantallas de <code>evap</code>), <code>zcui.py</code> (entradas de <code>combus</code>), <code>zcmb.py</code> (balances de la combustión), <code>zgas.py</code> (entalpías de los gases), <code>zflu.py</code> (pérdidas de carga y bomba), <code>zbui.py</code> (entradas de <code>bombeo</code> y <code>perdida</code>), <code>zint.py</code> (balance del intercambiador), <code>zxui.py</code> (entradas de <code>intercam</code>), <code>zres.py</code> (resistencias en serie), <code>zpui.py</code> (entradas de <code>pared</code>), <code>zm.py</code> (cálculo numérico), <code>zk.py</code> (constantes)</td><td>Las usan los programas</td></tr>
+<tr><td>Tablas de R-134a</td><td><code>zr.py</code> (índice), <code>zr11a.py</code>, <code>zr11b.py</code> (A.11), <code>zr12a.py</code>, <code>zr12b.py</code> (A.12), <code>zr1300.py</code> a <code>zr1317.py</code> (A.13, un archivo por presión)</td><td>Datos</td></tr>
+<tr><td>Tablas de agua</td><td><code>zw.py</code> (índice), <code>zw4a.py</code> a <code>zw4d.py</code> (A.4), <code>zw5a.py</code> a <code>zw5d.py</code> (A.5), <code>zw600.py</code> a <code>zw635.py</code> (A.6, uno por presión), <code>zw700.py</code> a <code>zw705.py</code> (A.7)</td><td>Datos</td></tr>
+<tr><td>Presión de vapor</td><td><code>za1a.py</code>, <code>za1b.py</code> (A1)</td><td>Datos de <code>psicro</code>, <code>aire</code>, <code>secado</code> y <code>combus</code></td></tr>
+<tr><td>Tablas de combustión</td><td><code>zb.py</code> (índice), <code>zb1a.py</code> (B1 y B2), <code>zb3a.py</code> a <code>zb3f.py</code> (B3)</td><td>Datos de <code>combus</code></td></tr>
+<tr><td>Tablas de fluidos</td><td><code>zf1.py</code> (<kbd>F1</kbd>: ρ y η de 9 líquidos), <code>zf2.py</code> (F2: tuberías por DN y cédula)</td><td>Datos de <code>bombeo</code>, <code>perdida</code>, <code>intercam</code> y <code>pared</code></td></tr>
+<tr><td>Conductividades</td><td><code>zc1.py</code> (C1: 12 materiales de construcción y aislantes), <code>zc2.py</code> (C2: 9 metales)</td><td>Datos de <code>pared</code></td></tr>
+</tbody></table></div>
+<p>Las tablas van en muchos archivos chicos a propósito: la calculadora carga solo los que pide cada consulta, y un archivo grande cargado tarde puede no caber en la memoria de Python.</p>
+<p>No borres ni renombres los archivos que empiezan con <samp>z</samp>. Sin ellos los programas no arrancan, o <code>refrig</code> queda solo en modo manual. En la lista de la app PYTHON los nombres pueden verse en mayúsculas (<code>REFRIG.py</code>).</p>
+</section>
+<section id="s2">
+<h2><span class="num">2</span><span>Instalación y actualización</span></h2>
+
+<div class="sub" id="s2-1"><h3><span class="num">2.1</span>Con <code>deploy.py</code> (recomendado)</h3>
+<p>Requiere la carpeta del proyecto con su entorno <code>.venv</code>.</p>
+<ol><li>Conecta la calculadora a la PC con el cable USB. En la calculadora elige <strong><kbd>F1</kbd> (USB Flash)</strong>; en la PC aparece como una unidad (por ejemplo <code>D:</code> o <samp>E:</samp>; <code>deploy.py</code> la encuentra sola).</li><li>En la carpeta del proyecto ejecuta:
+<pre class="cmd"><code>.venv\Scripts\python tools\deploy.py</code></pre></li><li>El script:
+<ol><li>Arma el paquete <code>dist\</code> y corre las pruebas. Si alguna falla, se detiene con <samp class="w">deploy cancelado: fallan las pruebas</samp> y no toca la calculadora.</li><li>Busca la calculadora: la unidad que tiene la carpeta <code>@MainMem</code>.</li><li>Si hay algo que copiar o borrar, respalda antes los <code>.py</code> de la calculadora en <code>backups\&lt;AAAAMMDD-HHMMSS&gt;\</code>. Si no, muestra <samp class="w">sin cambios: no se crea respaldo</samp>.</li><li>Copia solo los archivos que cambiaron y comprueba cada copia con su huella sha256.</li><li>Expulsa la unidad y espera unos segundos a que Windows la quite.</li></ol></li><li>Cuando veas <samp class="w">unidad expulsada: espera a que la calculadora termine de actualizar</samp>, espera a que la calculadora termine su actualización y vuelva a la pantalla normal. Recién entonces desconecta el cable.
+<ul><li>Si en cambio ves <samp class="w">no se pudo expulsar D:</samp>, los archivos ya están copiados y verificados. Expulsa la unidad desde el Explorador (clic derecho → Expulsar) y espera igual a la calculadora.</li></ul></li></ol>
+<div class="tbl"><table>
+<thead><tr><th>Opción</th><th>Efecto</th></tr></thead>
+<tbody>
+<tr><td><code>--seco</code></td><td>Muestra lo que copiaría o borraría, sin cambiar nada</td></tr>
+<tr><td><code>--eliminar a.py,b.py</code></td><td>Borra esos archivos de la calculadora; nunca borra uno que forme parte del paquete</td></tr>
+<tr><td><code>--unidad E:</code></td><td>Usa esa unidad en vez de buscarla</td></tr>
+<tr><td><code>--no-expulsar</code></td><td>Deja la unidad conectada, por ejemplo para copiar algo más</td></tr>
+<tr><td><code>--sin-pruebas</code></td><td>Omite las pruebas; úsala solo si sabes por qué fallan</td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s2-2"><h3><span class="num">2.2</span>A mano</h3>
+<ol><li>Conecta la calculadora y elige <strong><kbd>F1</kbd> (USB Flash)</strong>.</li><li>Copia todos los archivos <code>.py</code> de <code>dist\</code> (108) a la <strong>raíz</strong> de la unidad, no a una carpeta. <code>manifest.json</code> no hace falta.
+<ul><li>Si la calculadora tiene la v0.3.0 o anterior, borra además los archivos de tablas que ya no se usan: <code>zr11.py</code>, <code>zr12.py</code>, <code>zr13.py</code>, <code>zr13a.py</code>, <code>zr13b.py</code> y <code>zr13c.py</code>. <samp>deploy.py --eliminar</samp> lo hace por ti.</li></ul></li><li>Expulsa la unidad desde el Explorador (clic derecho → Expulsar) y espera a que la calculadora termine.</li></ol></div>
+<div class="sub" id="s2-3"><h3><span class="num">2.3</span>Volver a una versión anterior</h3>
+<p>Cada ejecución de <code>deploy.py</code> que copia o borra algo guarda antes en <code>backups\&lt;fecha-hora&gt;\</code> los <code>.py</code> que había en la calculadora. Para volver atrás, copia esos archivos a la raíz de la calculadora como en 2.2.</p></div>
+<div class="sub" id="s2-4"><h3><span class="num">2.4</span>Comprobar la instalación (3 minutos)</h3>
+<p>Hazlo en tu calculadora antes de la primera evaluación. Sirve además para confirmar las teclas de números negativos y de potencia de 10.</p>
+<div class="tbl"><table>
+<thead><tr><th>Paso</th><th>Qué haces</th><th>Debe salir</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="seq">Abre <code>util</code></td><td>Primera línea del menú: <samp>PI v0.10 2026-12-09</samp></td></tr>
+<tr><td>2</td><td class="seq"><span class="v">3</span><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(presión)</span><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(kPa)</span><span class="d">·</span><span class="v">1.2E3</span> con la tecla <kbd>×10<sup>x</sup></kbd></td><td><samp>kPa=1200</samp>, <samp>MPa=1.2</samp>, <samp>atm=11.8431</samp></td></tr>
+<tr><td>3</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>prop</code><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(R-134a)</span><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">-20</span></td><td><samp>P=132.99 kPa</samp>; tras <kbd class="exe">EXE</kbd>, <samp>hg=235.31 kJ/kg</samp> y <samp>sg=0.9332 kJ/kgK</samp></td></tr>
+<tr><td>4</td><td class="seq"><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>refrig</code> y corre B1 (sección 4.5)</td><td><samp>m=0.268987 kg/s</samp>, <samp>COPid=3.20625</samp></td></tr>
+<tr><td>5</td><td class="seq"><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>psicro</code><span class="d">·</span><span class="v">5</span> <span class="hint">(mbar)</span><span class="d">·</span><span class="v">992</span><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">24</span><span class="d">·</span><span class="v">60</span> <span class="hint">(Guía 2-1)</span></td><td><samp>H=0.0114122 kg/kg</samp>, <samp>h=53.1769 kJ/kg</samp>, <samp>Tdp=15.7636 C</samp></td></tr>
+<tr><td>6</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>aire</code><span class="d">·</span><span class="v">4</span> <span class="hint">(atm)</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">2</span> <span class="hint">(min)</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">69.5</span><span class="d">·</span><span class="v">30</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">2</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">150</span> <span class="hint">(Guía 2-3)</span></td><td><samp>mAS=152.145 kg/min</samp>, <samp>V=150 m3/min</samp></td></tr>
+<tr><td>7</td><td class="seq"><kbd>AC/ON</kbd><span class="d">·</span><kbd>EXIT</kbd>. Abre <code>rankine</code> y corre C13 (sección 6.4)</td><td><samp>eta=34.6997 %</samp>, <samp>x4=94.4376 %</samp>, <samp>WB=-75.474 kW</samp></td></tr>
+<tr><td>8</td><td class="seq"><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>secado</code> y corre la Guía 2-8 (sección 9.4)</td><td><samp>T=34.8107 C</samp> en A2; <samp>mAS=17810.4 kg/h</samp> y <samp>Ts2=38.3559 C</samp> en el secador</td></tr>
+<tr><td>9</td><td class="seq"><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>evap</code> y corre el EE2 602 (sección 10.5)</td><td><samp>P=714.286 kg/h</samp>, <samp>V=1285.71 kg/h</samp>, <samp>Qp=65259.9 kJ/h</samp></td></tr>
+<tr><td>10</td><td class="seq"><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>combus</code> y corre el EE2 606 (sección 11.5)</td><td><samp>exc=22.3151 %</samp> en la página 1; <samp>Vcn=5241.81 m3/h</samp> en la página 5</td></tr>
+<tr><td>11</td><td class="seq"><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>bombeo</code> y corre la Guía 5-1 (sección 12.4)</td><td><samp>SF=4.16132 m</samp>, <samp>W=6.80571 kW</samp>, <samp>W=9.12661 HP</samp></td></tr>
+<tr><td>12</td><td class="seq"><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>perdida</code> y corre la lectura de la sección 13.4</td><td><samp>v=1.65786 m/s</samp>, <samp>Gteo=0.235651</samp>; en la página 2, <samp>fexp=0.0251383</samp></td></tr>
+<tr><td>13</td><td class="seq"><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>intercam</code> y corre la Guía 4-7 (sección 14.4)</td><td><samp>qfria=896.04 kW</samp>, <samp>qperd=205.26 kW</samp>, <samp>A=8.36863 m2</samp></td></tr>
+<tr><td>14</td><td class="seq"><span class="v">9</span> <span class="hint">(salir)</span>. Abre <code>pared</code> y corre la Guía 4-5 (sección 15.4)</td><td><samp>q=595.874 W</samp>, <samp>mcond=0.973916 kg/h</samp>, <samp>T2=26.9913 C</samp></td></tr>
+</tbody></table></div>
+<ul><li><strong>Si el paso 2 da <samp>dato invalido</samp>:</strong> escribe el número completo (<span class="v">1200</span>).</li><li><strong>Tecla (−):</strong> en la calculadora escribe el signo (comprobado el 19-oct). En el emulador no escribe nada en Python, ni siquiera reproducida con Key-Log: ahí usa la tecla de resta.</li></ul></div>
+</section>
+<section id="s3">
+<h2><span class="num">3</span><span>Uso general (todos los programas)</span></h2>
+
+<div class="sub" id="s3-1"><h3><span class="num">3.1</span>Abrir, repetir y salir</h3>
+<ul><li><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → elige el archivo con las flechas → <kbd>F1</kbd> (RUN).</li><li><strong>Repetir con otros datos:</strong> al terminar, todos los programas muestran
+<div class="screen"><pre class="lcd">Fin: EXE otra vez
+9 salir
+Fin[1]?</pre></div>
+<p><kbd class="exe">EXE</kbd> (o 1) vuelve a empezar y <strong>solo 9 sale</strong>. Cualquier otra entrada se ignora, así que un dígito de más no cierra el programa.</p></li><li><strong><code>util</code> y <code>aire</code>:</strong> <kbd class="exe">EXE</kbd> vuelve a su menú, que no tiene opción para salir.</li><li><strong>Interrumpir en cualquier momento:</strong> <kbd>AC/ON</kbd>, y luego <kbd>EXIT</kbd> para volver a la lista de archivos.</li></ul></div>
+<div class="sub" id="s3-2"><h3><span class="num">3.2</span>Cómo leer la pantalla</h3>
+<ul><li><strong>Preguntas:</strong> cada una termina en <samp>?</samp>. Lo que está <strong>entre corchetes</strong> es el valor por defecto: <samp>eta %[80]?</samp> + <kbd class="exe">EXE</kbd> usa 80.</li><li><strong>Resultados:</strong> salen como <samp class="w">etiqueta=valor unidad</samp>, con 6 cifras significativas (<samp>COPid=3.20625</samp>). Los números muy chicos o muy grandes usan <span class="v">e</span>: <samp>1.23e-05</samp> = 1.23×10⁻⁵.</li><li><strong>Páginas:</strong> después de 6 líneas aparece <samp>EXE&gt;</samp>; pulsa <kbd class="exe">EXE</kbd> para ver la página siguiente. También aparece antes de Fin si los resultados no caben junto a sus 2 líneas.</li><li><strong><samp>AVISO: extrapolado</samp>:</strong> si aparece arriba de los resultados, algún dato cayó fuera de la tabla (ver 3.6).</li></ul></div>
+<div class="sub" id="s3-3"><h3><span class="num">3.3</span>Teclear números</h3>
+<ul><li><strong>Números normales:</strong> dígitos y punto decimal. Para potencias de 10 usa la tecla <kbd>×10<sup>x</sup></kbd> (<span class="v">1.2E3</span>).</li><li><strong>Negativos:</strong> con la tecla <kbd>(−)</kbd> o la de resta. En el emulador solo sirve la de resta.</li><li><strong>Expresiones:</strong> se aceptan con + − × ÷, paréntesis y potencias (<span class="v">**</span>), por ejemplo <span class="v">273.15+20</span>, <span class="v">(25+35)/2</span> o <span class="v">0.14*1000</span>. Funciones disponibles, en minúsculas: <span class="v">sqrt</span>, <span class="v">ln</span> (natural), <span class="v">lg</span> (base 10), <span class="v">exp</span>, <span class="v">pi</span> y <span class="v">e</span>.</li><li><strong><samp>dato invalido</samp>:</strong> lo escrito no es un número ni una expresión válida; vuelve a preguntar.</li><li><strong><samp>fuera de rango</samp>:</strong> el valor es físicamente imposible y vuelve a preguntar. Pasa con T menor que −273.15 °C, P ≤ 0, x fuera de 0–1, η fuera de 1–100 %, o capacidad o flujo ≤ 0.</li></ul></div>
+<div class="sub" id="s3-4"><h3><span class="num">3.4</span>Menús</h3>
+<ul><li>Las opciones van numeradas: escribe el número y <kbd class="exe">EXE</kbd>. <strong><kbd class="exe">EXE</kbd> solo elige la opción entre corchetes</strong>, casi siempre la 1, que es el caso más común.</li><li>Si escribes un número que no está en la lista, el menú vuelve a preguntar.</li><li>En la pregunta, el título se recorta a 10 letras (<samp>Condensado[1]?</samp>). Antes de la lista, el título va solo si cabe: la pregunta ya lo dice.</li><li><strong>Pantalla de 7 líneas:</strong> arriba queda el eco de la entrada anterior, para revisarla antes de elegir.</li><li><strong>Menús largos por páginas:</strong> si la lista no cabe con el eco, va en páginas de 4 opciones con una línea <samp>0 opciones 5-8</samp>. 0 muestra las otras; <kbd class="exe">EXE</kbd> sigue eligiendo la opción entre corchetes.
+<ul><li>Cualquier número vale en cualquier página: <span class="v">7</span> elige el par 7 aunque se vea la página 1–4. Las secuencias de teclas no cambian.</li><li>El menú abre en la página de la opción entre corchetes, para que se vea qué elige <kbd class="exe">EXE</kbd>.</li><li>Ejemplo, <samp>Par</samp> de <code>aire</code> después de <samp>A[1]?</samp>:</li></ul></li></ul>
+<div class="screen"><pre class="lcd">A[1]?1
+1 T y HR
+2 T y Tdp
+3 T y Tw
+4 T y H
+0 opciones 5-8
+Par[1]?</pre></div></div>
+<div class="sub" id="s3-5"><h3><span class="num">3.5</span>Valores recordados</h3>
+<p>Durante una misma ejecución, cada dato recuerda su último valor y lo ofrece entre corchetes cuando eliges "otra vez". Así, para una variante del ejercicio solo tecleas lo que cambia.</p>
+<ul><li><strong>La unidad de presión</strong> se elige la primera vez que se pide una presión y vale para toda la ejecución. Para cambiarla, sal con 9 y vuelve a abrir el programa.</li><li><strong>El modo de <code>refrig</code></strong> también se elige una sola vez por ejecución.</li><li><strong>Los menús</strong> no se recuerdan: <kbd class="exe">EXE</kbd> siempre elige la opción por defecto. Las excepciones son el par de <code>psicro</code> y los menús de <code>aire</code>, que ofrecen el último elegido.</li><li><strong>Al salir</strong> se olvida todo.</li></ul></div>
+<div class="sub" id="s3-6"><h3><span class="num">3.6</span>Datos fuera de tabla</h3>
+<p>Si un dato cae fuera del rango de la tabla (por ejemplo T = 150 °C, cuando A.11 llega hasta 100 °C), aparece:</p>
+<div class="screen"><pre class="lcd">FUERA TABLA: T
+Seguir
+1 corregir
+2 extrapolar
+Seguir[1]?</pre></div>
+<ul><li><strong><kbd class="exe">EXE</kbd> (corregir):</strong> vuelve a pedir el dato. Entre corchetes aparece el valor rechazado: escribe el correcto en vez de pulsar <kbd class="exe">EXE</kbd> solo.</li><li><strong>2 (extrapolar):</strong> sigue con ese valor y marca los resultados con <samp>AVISO: extrapolado</samp>.</li></ul>
+<p>Extrapola solo si el valor queda apenas fuera del rango. Lejos de la tabla los resultados pierden sentido físico: <code>prop</code> a 120 °C da vg y hfg negativos.</p>
+<p><strong>Cuándo no se pregunta:</strong></p>
+<ul><li>En las opciones 3–6 de <code>prop</code> y en la salida del compresor de <code>refrig</code> (h2s y T2 del ciclo con η), el resultado sale directo con <samp>AVISO: extrapolado</samp>. Si lo ves, revisa las entradas.</li><li>En <code>psicro</code>, un resultado que necesita A1 fuera de 0–80.9 °C sin que la necesite el dato (la HR de aire a 94 °C, o el rocío bajo 0 °C) sale <samp>-</samp> con <samp>AVISO: - fuera de A1</samp>. Los demás resultados valen.</li></ul></div>
+<div class="sub" id="s3-7"><h3><span class="num">3.7</span>Mensajes de error</h3>
+<ul><li><strong><samp>ERROR: …</samp>:</strong> el cálculo no se pudo hacer. El programa no se cierra: pasa a Fin, y con <kbd class="exe">EXE</kbd> vuelves a intentarlo con los datos anteriores entre corchetes. El motivo sale recortado, por ejemplo:
+<ul><li><samp>ERROR: fuera de tabl</samp> en <code>refrig</code>: no hay cruce en A.13 para "P de T2 y s1".</li><li><samp>ERROR: Tdp&gt;T</samp> en <code>psicro</code>: el rocío no puede superar la temperatura del aire (ver 7).</li><li><samp>ERROR: falta A3</samp> en <code>aire</code>: esa corriente no está definida (ver 8).</li><li><samp>ERROR: dT1*dT2&lt;=0</samp> en <code>util</code>: los ΔT de la DTML tienen distinto signo o alguno es 0 (ver 10).</li></ul></li><li><strong><samp>SIN MEMORIA: salir</samp> / <samp>y correr de nuevo</samp>:</strong> la memoria de Python se llenó. Sal con 9 (o <kbd>AC/ON</kbd> y <kbd>EXIT</kbd>) y vuelve a abrir el programa: cada ejecución desde la lista de PYTHON empieza con la memoria limpia.</li></ul></div>
+<div class="sub" id="s3-8"><h3><span class="num">3.8</span>Unidades y signos</h3>
+<ul><li><strong>Internas:</strong> kPa, °C, kJ/kg, kJ/kg·K, m³/kg, kg/s y kW. En <code>aire</code>, los flujos van por la unidad de tiempo elegida al abrir (h, min o s).</li><li><strong>Presión:</strong> kPa, MPa, bar, atm (101.325 kPa) o mbar.</li><li><strong>Aire húmedo:</strong> H y Hs en kg agua/kg AS, Hm y Hms en mol agua/mol AS, h en kJ/kg AS, vH en m³ AH/kg AS.</li><li><strong>Equivalencias:</strong> 1 TR = 3.517 kW · 1 HP = 0.7457 kW · 1 kWh = 3600 kJ.</li><li><strong>Signos del formulario:</strong> el trabajo del compresor W y el calor del condensador QH salen <strong>negativos</strong>; QL y COP, positivos.</li></ul></div>
+</section>
+<section id="s4">
+<h2><span class="num">4</span><span><code>refrig</code>: ciclo de refrigeración con R-134a</span></h2>
+
+<div class="sub" id="s4-1"><h3><span class="num">4.1</span>Qué calcula</h3>
+<div class="tbl"><table>
+<thead><tr><th>Estado</th><th>Dónde</th><th>Cómo se obtiene</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Entrada del compresor</td><td>Vapor saturado a Pevap (hg, sg) o sobrecalentado a Pevap y T1 (A.13)</td></tr>
+<tr><td>2s</td><td>Salida ideal del compresor</td><td>A.13 a Pcond con s2s = s1</td></tr>
+<tr><td>2</td><td>Salida real del compresor</td><td>Con η: h2 = h1 + (h2s − h1)/η. Con T2: A.13 a Pcond y T2</td></tr>
+<tr><td>3</td><td>Salida del condensador</td><td>Líquido saturado a Pcond (hf), subenfriado (hf a T3) o a partir de x4</td></tr>
+<tr><td>4</td><td>Entrada del evaporador</td><td>Válvula de expansión: h4 = h3</td></tr>
+</tbody></table></div>
+<ul><li><strong>Saturación:</strong> por T usa A.11 y por P usa A.12.</li><li><strong>Opción "P de T2 y s1":</strong> busca en A.13 la presión donde, a T2, la entropía vale s1.</li></ul>
+<p><strong>Fórmulas por kg de refrigerante</strong></p>
+<ul><li>qL = h1 − h4</li><li>w = h1 − h2 (negativo)</li><li>qH = h3 − h2 (negativo)</li><li>COP = |qL / w|</li><li>η = (h1 − h2s)/(h1 − h2)</li><li>x4 = (h4 − hf)/hfg, a la presión del evaporador</li><li>El ciclo ideal usa las mismas fórmulas con h2s en lugar de h2.</li><li>QL, W y QH en kW son ṁ multiplicado por qL, w y qH.</li></ul>
+<p><strong>Flujo másico según el dato</strong></p>
+<div class="tbl"><table>
+<thead><tr><th>Dato</th><th>ṁ</th></tr></thead>
+<tbody>
+<tr><td>1 TR</td><td>ṁ = TR · 3.517 / qL</td></tr>
+<tr><td>2 QL kW</td><td>ṁ = QL / qL</td></tr>
+<tr><td>3 m kg/s</td><td>el valor tecleado</td></tr>
+<tr><td>4 m kg/min</td><td>ṁ = valor / 60</td></tr>
+<tr><td>5 W kW</td><td>ṁ = |W / w|, con el w del ciclo elegido</td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s4-2"><h3><span class="num">4.2</span>Modos</h3>
+<div class="tbl"><table>
+<thead><tr><th>Modo</th><th>Qué hace</th><th>Cuándo usarlo</th></tr></thead>
+<tbody>
+<tr><td>1 rápido</td><td>Toma todas las propiedades de las tablas A.11–A.13</td><td>Casi siempre</td></tr>
+<tr><td>2 revisar</td><td>Muestra cada valor de tabla entre corchetes (<samp>h1[236.04]?</samp>, <samp>s1[0.9322]?</samp>, <samp>h3[105.29]?</samp>, <samp>h2s[276.82]?</samp>): <kbd class="exe">EXE</kbd> lo acepta o escribes otro</td><td>Cuando el enunciado da propiedades, cuando el profesor usa otra edición de las tablas o para ver los valores intermedios</td></tr>
+<tr><td>3 manual</td><td>Pide h1, h2s y h3, y además η o h2, sin usar tablas</td><td>Si ya tienes las entalpías o el refrigerante no es R-134a</td></tr>
+</tbody></table></div>
+<p>En modo manual no hay eco de estados: solo salen las respuestas.</p></div>
+<div class="sub" id="s4-3"><h3><span class="num">4.3</span>Pantallas en orden</h3>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Pregunta</th><th>Opciones</th><th>Nota</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><samp>Modo[1]?</samp></td><td>1 rápido · 2 revisar · 3 manual</td><td>Solo al abrir</td></tr>
+<tr><td>2</td><td><samp>Ciclo[1]?</samp></td><td>1 ideal · 2 real: eta · 3 real: T2</td><td></td></tr>
+<tr><td>3</td><td><samp>Evaporador[1]?</samp></td><td>1 por P · 2 por T</td><td>Luego pide <samp>Pevap</samp> o <samp>Tevap C</samp></td></tr>
+<tr><td>–</td><td><samp>Unidad P[2]?</samp></td><td>1 kPa · 2 MPa · 3 bar · 4 atm · 5 mbar</td><td>La primera vez que se pide una presión</td></tr>
+<tr><td>4</td><td><samp>Estado 1[1]?</samp></td><td>1 vap saturado · 2 sobrecalentado</td><td>La 2 pide <samp>T1 C</samp></td></tr>
+<tr><td>5</td><td><samp>Condensado[1]?</samp></td><td>1 por P · 2 por T · 3 P de T2 y s1</td><td>La 3 solo existe en el ciclo 3. En el ciclo 3 se pide <samp>T2 C</samp> justo después de este menú</td></tr>
+<tr><td>6</td><td><samp>Estado 3[1]?</samp></td><td>1 liq saturado · 2 subenfriado · 3 x entrada evap</td><td>La 2 pide <samp>T3 C</samp> y la 3 pide <span class="v">x4</span></td></tr>
+<tr><td>7</td><td><samp>eta %[80]?</samp></td><td>–</td><td>Solo en el ciclo 2</td></tr>
+<tr><td>8</td><td><samp>Dato[1]?</samp></td><td>1 TR · 2 QL kW · 3 m kg/s · 4 m kg/min · 5 W kW</td><td>Luego pide el valor</td></tr>
+</tbody></table></div>
+<ul><li><strong>Modo revisar:</strong> las confirmaciones de propiedades aparecen intercaladas.</li><li><strong>Modo manual:</strong> después de las pantallas 1 y 2 pide <samp>h1 kJ/kg</samp>, <samp>h2s kJ/kg</samp>, <samp>h3 kJ/kg</samp>, luego <samp>eta %</samp> o <samp>h2 kJ/kg</samp>, y por último la pantalla 8.</li></ul></div>
+<div class="sub" id="s4-4"><h3><span class="num">4.4</span>Resultados</h3>
+<ol><li><strong>Primera página, las respuestas:</strong>
+<ul><li><samp>m</samp> (kg/s), <samp>QL</samp> (kW) y <samp>QL</samp> (TR).</li><li>Ideal: <samp>Wid</samp>, <samp>QHid</samp> y <samp>COPid</samp>.</li><li>Real: <samp>Wre</samp>, <samp>COPre</samp> y <samp>eta</samp> (%).</li></ul></li><li><strong>Página 2</strong> (modos rápido y revisar): <samp>Pe</samp>, <samp>Pc</samp>, <samp>T2s</samp> y <span class="v">x4</span>. En los ciclos reales empieza con <samp>QHre</samp>, y <samp>T2</samp> va antes de <samp>T2s</samp>.</li><li><strong>Estados y eco:</strong> <samp>Te</samp>, <samp>Tc</samp>, <samp>h1</samp>, <samp>s1</samp>, <samp>h2s</samp>, <samp>h2</samp> (ciclos reales) y <samp>h3</samp>. Aquí compruebas que las entradas sean las que quisiste.</li><li><strong>Solo en ciclos reales:</strong> el ciclo ideal para comparar (<samp>Wid</samp>, <samp>QHid</samp>, <samp>COPid</samp>).</li></ol>
+<p>Ejemplo B1, página por página:</p>
+<div class="screens"><figure><div class="screen"><pre class="lcd">m=0.268987 kg/s
+QL=35.17 kW
+QL=10 TR
+Wid=-10.9692 kW
+QHid=-46.1392 kW
+COPid=3.20625
+EXE&gt;</pre></div><figcaption>Página 1</figcaption></figure><figure><div class="screen"><pre class="lcd">Pe=140 kPa
+Pc=1000 kPa
+T2s=47.0718 C
+x4=0.37818
+Te=-18.8 C
+Tc=39.39 C
+EXE&gt;</pre></div><figcaption>Página 2</figcaption></figure><figure><div class="screen"><pre class="lcd">h1=236.04 kJ/kg
+s1=0.9322
+h2s=276.82 kJ/kg
+h3=105.29 kJ/kg
+EXE&gt;</pre></div><figcaption>Página 3</figcaption></figure></div></div>
+<div class="sub" id="s4-5"><h3><span class="num">4.5</span>Recorrido paso a paso: Guía 1, B1</h3>
+<p>Ciclo ideal, evaporador a 0.14 MPa, condensador a 1 MPa y capacidad de 10 TR.</p>
+<div class="tbl"><table>
+<thead><tr><th>Pantalla</th><th>Tecleas</th><th>Significa</th></tr></thead>
+<tbody>
+<tr><td><samp>Modo[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd></td><td>rápido</td></tr>
+<tr><td><samp>Ciclo[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd></td><td>ideal</td></tr>
+<tr><td><samp>Evaporador[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd></td><td>por P</td></tr>
+<tr><td><samp>Unidad P[2]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd></td><td>MPa</td></tr>
+<tr><td><samp>Pevap MPa?</samp></td><td class="seq"><span class="v">0.14</span></td><td></td></tr>
+<tr><td><samp>Estado 1[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd></td><td>vapor saturado</td></tr>
+<tr><td><samp>Condensado[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd></td><td>por P</td></tr>
+<tr><td><samp>Pcond MPa?</samp></td><td class="seq"><span class="v">1</span></td><td></td></tr>
+<tr><td><samp>Estado 3[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd></td><td>líquido saturado</td></tr>
+<tr><td><samp>Dato[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd></td><td>TR</td></tr>
+<tr><td><samp>TR?</samp></td><td class="seq"><span class="v">10</span></td><td></td></tr>
+</tbody></table></div>
+<p>Resultado: <samp>m=0.268987 kg/s</samp>, <samp>Wid=-10.9692 kW</samp> y <samp>COPid=3.20625</samp>.</p>
+<p><strong>Variante con "otra vez":</strong> el mismo ciclo con 15 TR.</p>
+<ol><li>En <samp>Fin[1]?</samp> pulsa <kbd class="exe">EXE</kbd>.</li><li>Pulsa <kbd class="exe">EXE</kbd> ocho veces: Ciclo, Evaporador, <samp>Pevap MPa[0.14]?</samp>, Estado 1, Condensador, <samp>Pcond MPa[1]?</samp>, Estado 3 y Dato.</li><li>En <samp>TR[10]?</samp> escribe 15. Da ṁ ≈ 0.403 kg/s.</li></ol></div>
+<div class="sub" id="s4-6"><h3><span class="num">4.6</span>Ejemplos de la Guía 1</h3>
+<div class="tbl"><table>
+<thead><tr><th>Caso</th><th>Enunciado (resumen)</th><th>Entradas</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>B1</td><td>Ideal · Pevap 0.14 MPa · Pcond 1 MPa · 10 TR</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">0.14</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">1</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">10</span></td><td>Wid −10.9692 kW, COPid 3.20625, ṁ 0.268987 kg/s</td></tr>
+<tr><td>B3</td><td>Real con T2 = 60 °C · Pevap 120 kPa · Pcond de T2 y s1 · x4 = 0.3 · W = 0.45 kW</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">120</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">60</span><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">0.3</span><span class="d">·</span><span class="v">5</span><span class="d">·</span><span class="v">0.45</span></td><td>ṁ 0.00894 kg/s, COPre 2.96, Pc ≈ 1350 kPa</td></tr>
+<tr><td>B6</td><td>Real con T2 = 60 °C · Tevap −32 °C · Pcond 0.8 MPa · ṁ 0.05 kg/s</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">2</span><span class="d">·</span><span class="v">−32</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">60</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">0.8</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">0.05</span></td><td>QL 1.91 TR, η 72.11 %, Pe 77.04 kPa</td></tr>
+<tr><td>B7</td><td>Real con η = 60 % · Pevap 1.6 bar · Pcond 8 bar · ṁ 6 kg/min</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">2</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">1.6</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">8</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">60</span><span class="d">·</span><span class="v">4</span><span class="d">·</span><span class="v">6</span></td><td>COPre 2.61, QL 4.11 TR, Wre −5.54 kW</td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s4-7"><h3><span class="num">4.7</span>Rangos de las tablas</h3>
+<div class="tbl"><table>
+<thead><tr><th>Tabla</th><th>Rango</th><th>Fuera del rango</th></tr></thead>
+<tbody>
+<tr><td>A.11 saturada por T</td><td>−40 a 100 °C</td><td>Te, Tc y T3 preguntan si corregir o extrapolar</td></tr>
+<tr><td>A.12 saturada por P</td><td>0.06 a 3.0 MPa</td><td>Pevap y Pcond preguntan</td></tr>
+<tr><td>A.13 vapor sobrecalentado</td><td>0.06 a 1.6 MPa, en 18 bloques</td><td>T1 y T2 preguntan; h2s (y T2 del ciclo con η) salen con AVISO</td></tr>
+</tbody></table></div>
+<ul><li><strong>Temperatura máxima de A.13 según la presión:</strong>
+<div class="tbl"><table>
+<thead><tr><th>Presión (MPa)</th><th>T máx.</th></tr></thead>
+<tbody>
+<tr><td>0.06–0.10</td><td>90 °C</td></tr>
+<tr><td>0.14–0.24</td><td>100 °C</td></tr>
+<tr><td>0.28–0.32</td><td>120 °C</td></tr>
+<tr><td>0.40–0.50</td><td>140 °C</td></tr>
+<tr><td>0.60–0.70</td><td>160 °C</td></tr>
+<tr><td>0.80–1.20</td><td>180 °C</td></tr>
+<tr><td>1.40–1.60</td><td>200 °C</td></tr>
+</tbody></table></div>
+<p>La temperatura mínima de cada bloque es la de saturación.</p></li><li><strong>Condensador por encima de 1.6 MPa</strong> (Tc &gt; 57.9 °C): h2s sale extrapolado.</li></ul></div>
+<div class="sub" id="s4-8"><h3><span class="num">4.8</span>Diferencias con las respuestas de la guía</h3>
+<ul><li><strong>Coinciden:</strong> B1, B2, B3 y B7.</li><li><strong>No coinciden:</strong> en B4, B5, B6 (solo W) y B8 las respuestas oficiales no salen de las tablas del curso, por ser de otra edición o tener erratas. El detalle está en <code>docs/calibracion.md</code>.</li><li><strong>Si el profesor espera los valores de otra edición:</strong> usa el modo <strong>revisar</strong> y escribe los valores que te den.</li></ul></div>
+</section>
+<section id="s5">
+<h2><span class="num">5</span><span><code>prop</code>: propiedades de R-134a y agua</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>PROP.py</code> → <kbd>F1</kbd> (RUN). Primero pregunta <samp>Fluido[1]?</samp> (1 R-134a, 2 agua) una sola vez por ejecución; luego el menú es <samp>Prop[1]?</samp>. La primera vez va en dos páginas (1–4 y <samp>0 opciones 5-6</samp>); al volver con Fin cabe entero. Para cambiar de fluido, sal con 9 y vuelve a abrir el programa.</p>
+<div class="tbl"><table>
+<thead><tr><th>Opción</th><th>Pide</th><th>Muestra</th></tr></thead>
+<tbody>
+<tr><td>1 sat por T</td><td><samp>T C</samp></td><td>P, T, vf, vg, uf, ug, hf, hfg, hg, sf, sg</td></tr>
+<tr><td>2 sat por P</td><td><samp>P</samp> en la unidad elegida</td><td>Lo mismo</td></tr>
+<tr><td>3 P y T</td><td><samp>P</samp>, <samp>T C</samp></td><td>Región, P, T, v, u, h, s</td></tr>
+<tr><td>4 P y s</td><td><samp>P</samp>, <samp>s kJ/kgK</samp></td><td>Región, P, T, x (solo mezcla), v, u, h, s</td></tr>
+<tr><td>5 P y h</td><td><samp>P</samp>, <samp>h kJ/kg</samp></td><td>Lo mismo</td></tr>
+<tr><td>6 mezcla x</td><td><samp>por T[1]</samp> o por P, el dato y <span class="v">x</span></td><td>Mezcla: P, T, x, v, u, h, s</td></tr>
+</tbody></table></div>
+<p><strong>Cómo decide la región</strong> (<samp>region: liquido</samp>, <samp>mezcla</samp> o <samp>sobrecal</samp>)</p>
+<ul><li><strong>P y T:</strong> si T &lt; Tsat(P) es líquido; si no, vapor sobrecalentado (A.13 o A.6).</li><li><strong>P y s, P y h:</strong> compara el dato con sf y sg (o hf y hg) a esa P:
+<ul><li>mayor que el valor de g: sobrecalentado;</li><li>entre f y g: mezcla con x = (s − sf)/(sg − sf);</li><li>menor que f: líquido.</li></ul></li><li><strong>Líquido:</strong>
+<ul><li>Agua desde 5 MPa: líquido comprimido de A.7, interpolado entre sus bloques (5, 10, 15, 20, 30 y 50 MPa).</li><li>Agua bajo 5 MPa y R-134a: líquido saturado a la misma T, como en el curso. En P y s o P y h, la T es aquella en la que sf (o hf) iguala el dato.</li></ul></li><li><strong>Agua sobre 22.09 MPa</strong> (presión crítica, sin saturación): vapor de A.6 o, si la T está bajo la primera de A.6, líquido de A.7.</li><li><strong>Fuera de tabla:</strong> las opciones 1–2 preguntan si corregir o extrapolar; las 3–6 muestran <samp>AVISO: extrapolado</samp>.</li></ul>
+<p><strong>Ejemplos</strong> (<kbd class="exe">EXE</kbd> vacío en <samp>Fluido</samp> elige R-134a; 2 elige agua)</p>
+<div class="tbl"><table>
+<thead><tr><th>Entradas</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">−20</span></td><td><samp>P=132.99 kPa</samp>, <samp>hg=235.31 kJ/kg</samp>, <samp>sg=0.9332 kJ/kgK</samp></td></tr>
+<tr><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">4</span><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(MPa)</span><span class="d">·</span><span class="v">1.0</span><span class="d">·</span><span class="v">0.9322</span></td><td><samp>region: sobrecal</samp>, <samp>T=47.0718 C</samp>, <samp>h=276.82 kJ/kg</samp></td></tr>
+<tr><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">5</span><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(MPa)</span><span class="d">·</span><span class="v">0.14</span><span class="d">·</span><span class="v">150</span></td><td><samp>region: mezcla</samp>, <samp>x=0.590812</samp></td></tr>
+<tr><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3</span><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(MPa)</span><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">20</span></td><td><samp>region: liquido</samp>, <samp>h=77.26 kJ/kg</samp>, <samp>s=0.2924 kJ/kgK</samp></td></tr>
+<tr><td class="seq"><span class="v">2</span><span class="d">·</span><span class="v">2</span><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(MPa)</span><span class="d">·</span><span class="v">0.005</span></td><td>agua: <samp>T=32.88 C</samp>, <samp>hf=137.82 kJ/kg</samp>, <samp>vf=0.001005 m3/kg</samp></td></tr>
+<tr><td class="seq"><span class="v">2</span><span class="d">·</span><span class="v">3</span><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(MPa)</span><span class="d">·</span><span class="v">12.5</span><span class="d">·</span><span class="v">500</span></td><td><samp>region: sobrecal</samp>, <samp>h=3341.8 kJ/kg</samp>, <samp>s=6.4618 kJ/kgK</samp></td></tr>
+<tr><td class="seq"><span class="v">2</span><span class="d">·</span><span class="v">3</span><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(MPa)</span><span class="d">·</span><span class="v">10</span><span class="d">·</span><span class="v">100</span></td><td><samp>region: liquido</samp> (A.7), <samp>h=426.5 kJ/kg</samp>, <samp>v=0.0010385 m3/kg</samp></td></tr>
+<tr><td class="seq"><span class="v">2</span><span class="d">·</span><span class="v">4</span><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(MPa)</span><span class="d">·</span><span class="v">0.005</span><span class="d">·</span><span class="v">6.4618</span></td><td><samp>region: mezcla</samp>, <samp>x=0.755856</samp>, <samp>h=1969.77 kJ/kg</samp></td></tr>
+<tr><td class="seq"><span class="v">2</span><span class="d">·</span><span class="v">6</span><span class="d">·</span><span class="v">2</span> <span class="hint">(por P)</span><span class="d">·</span><kbd class="exe">EXE</kbd> <span class="hint">(MPa)</span><span class="d">·</span><span class="v">0.1</span><span class="d">·</span><span class="v">0.9</span></td><td><samp>T=99.63 C</samp>, <samp>h=2449.7 kJ/kg</samp></td></tr>
+</tbody></table></div>
+<p><strong>Rangos del agua:</strong> A.4 de 0.01 a 374.14 °C; A.5 de 0.6113 kPa a 22.09 MPa; A.6 de 0.01 a 60 MPa y hasta 1300 °C; A.7 de 5 a 50 MPa y de 0 a 380 °C.</p>
+</section>
+<section id="s6">
+<h2><span class="num">6</span><span><code>rankine</code>: ciclo Rankine con agua</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>RANKINE.py</code> → <kbd>F1</kbd> (RUN).</p>
+<div class="sub" id="s6-1"><h3><span class="num">6.1</span>Qué calcula</h3>
+<p>Estados como en el formulario "Ciclo de Potencia": 1 entrada de la bomba (líquido saturado a Pcond), 2 salida de la bomba, 3 entrada de la turbina, 4 salida de la turbina.</p>
+<div class="tbl"><table>
+<thead><tr><th>Magnitud</th><th>Fórmula</th></tr></thead>
+<tbody>
+<tr><td>Bomba</td><td>h2s = h1 + v·(P2 − P1), con v = vf (perfil 1) o 0.001 m³/kg (perfil 2); h2 = h1 − (h1 − h2s)/ηB</td></tr>
+<tr><td>Turbina</td><td>s4 = s3; h4s de A.5 a Pcond; h4 = h3 − ηT·(h3 − h4s)</td></tr>
+<tr><td>Trabajos y calores</td><td>WT = ṁ(h3 − h4), WB = ṁ(h1 − h2) (negativo), QA = ṁ(h3 − h2), QB = ṁ(h1 − h4) (negativo)</td></tr>
+<tr><td>Eficiencia</td><td>η = |WT + WB|/QA</td></tr>
+<tr><td>Consumo de vapor</td><td>cvWn = 3600/wneta y cvWT = 3600/wT (kg/kWh)</td></tr>
+<tr><td>Agua de enfriamiento</td><td>ṁagua = |QB|/(4.184·ΔT); Vagua = ṁagua·3.6 m³/h (ρ = 1000)</td></tr>
+<tr><td>Combustible</td><td>Qcomb = QA/ηcald · ngas = Qcomb/|ΔHc| (mol/s) · Vgas = ngas·8.314·298.15/101.325·3.6 (m³/h a 25 °C y 1 atm)</td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s6-2"><h3><span class="num">6.2</span>Pantallas en orden</h3>
+<ol><li><strong><samp>Modo[1]?</samp>:</strong> 1 rápido (tablas) · 2 revisar (muestra cada valor de tabla y deja cambiarlo) · 3 manual (tecleas h1, v1, h3 y h4s).</li><li><strong><samp>Ciclo[1]?</samp>:</strong> 1 ideal · 2 real, que pide <samp>etaT %[85]?</samp> y <samp>etaB %[100]?</samp>.</li><li><strong><samp>Unidad P[2]?</samp></strong> (solo la primera vez): 1 kPa · 2 MPa · 3 bar · 4 atm · 5 mbar. Luego <samp>Pcald MPa?</samp>.</li><li><strong><samp>Turbina[1]?</samp>:</strong> 1 P y T (pide <samp>T3 C?</samp>) · 2 vapor saturado · 3 x4 dado (calcula T3 para que la salida tenga esa calidad, como en C10).</li><li><strong><samp>Pcond MPa?</samp></strong>, y con la turbina 3, <samp>x4?</samp> (0 a 1).</li><li><strong><samp>Bomba[1]?</samp>:</strong> 1 vf·ΔP (C9 y la diapositiva 17) · 2 0.001·ΔP (C13).</li><li><strong><samp>Dato[1]?</samp>:</strong> 1 Wneta MW · 2 Wneta kW · 3 ṁ kg/s · 4 por kg. Luego el valor (no se pide con "por kg").</li><li><strong><samp>dT agua C[0]?</samp>:</strong> calentamiento del agua de enfriamiento; 0 = sin agua.</li><li><strong><samp>eta cald %[100]?</samp>:</strong> con menos de 100 muestra el calor del combustible (Qcomb) y pide <samp>dHc kJ/mol[890.36]?</samp>: el ΔHc del combustible de la Tabla B1. <kbd class="exe">EXE</kbd> toma metano y 0 = sin gas.</li></ol></div>
+<div class="sub" id="s6-3"><h3><span class="num">6.3</span>Resultados</h3>
+<ul><li><strong>Primera página, las respuestas:</strong>
+<ul><li><samp>eta</samp> % y <samp>QA</samp> kJ/kg.</li><li><samp>m</samp> kg/s, o <samp>cvWn</samp> kg/kWh con "por kg".</li><li><span class="v">x4</span> %, o <samp>T3</samp> si diste x4.</li><li>Con agua de enfriamiento: <samp>magua</samp> kg/s y <samp>Vagua</samp> m³/h. Si no: <samp>WB</samp> kW (<samp>cvWT</samp> con "por kg") y <samp>QB/QA</samp>.</li></ul></li><li><strong>Después:</strong> Qcomb y, con ΔHc, <samp>ngas</samp> (mol/s) y <samp>Vgas</samp> (m³/h); QB/QA, WT, WB, Wneta, QA y QB en kW, cvWn y cvWT; wT, wB, wneta y qB en kJ/kg; los estados (P1, T1, h1, v1, h2s, h2, P3, T3, s3, h3, h4s, x4s, h4, x4, T4) y el eco de las entradas.</li></ul></div>
+<div class="sub" id="s6-4"><h3><span class="num">6.4</span>Recorrido paso a paso: Guía 1, C13</h3>
+<blockquote>Vapor a 6 MPa y 600 °C entra a la turbina (ηT = 87 %) y sale a 10 kPa; ṁ = 12.6 kg/s. Halla x4, el trabajo de la bomba, η y QB/QA.</blockquote>
+<div class="tbl"><table>
+<thead><tr><th>Pantalla</th><th>Tecleas</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td><samp>Modo[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd></td><td>Rápido</td></tr>
+<tr><td><samp>Ciclo[1]?</samp></td><td class="seq"><span class="v">2</span> <kbd class="exe">EXE</kbd></td><td>Real</td></tr>
+<tr><td><samp>etaT %[85]?</samp> · <samp>etaB %[100]?</samp></td><td class="seq"><span class="v">87</span> <kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd></td><td>La bomba es ideal</td></tr>
+<tr><td><samp>Unidad P[2]?</samp> · <samp>Pcald MPa?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">6</span> <kbd class="exe">EXE</kbd></td><td></td></tr>
+<tr><td><samp>Turbina[1]?</samp> · <samp>T3 C?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">600</span> <kbd class="exe">EXE</kbd></td><td>P y T</td></tr>
+<tr><td><samp>Pcond MPa?</samp></td><td class="seq"><span class="v">0.01</span> <kbd class="exe">EXE</kbd></td><td></td></tr>
+<tr><td><samp>Bomba[1]?</samp></td><td class="seq"><span class="v">2</span> <kbd class="exe">EXE</kbd></td><td>0.001·ΔP, como la solución de C13</td></tr>
+<tr><td><samp>Dato[1]?</samp> · <samp>m kg/s?</samp></td><td class="seq"><span class="v">3</span> <kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">12.6</span> <kbd class="exe">EXE</kbd></td><td></td></tr>
+<tr><td><samp>dT agua C[0]?</samp> · <samp>eta cald %[100]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd></td><td>Sin agua ni combustible</td></tr>
+</tbody></table></div>
+<p>Primera página:</p>
+<div class="screen"><pre class="lcd">eta=34.6997 %
+QA=3460.58 kJ/kg
+m=12.6 kg/s
+x4=94.4376 %
+WB=-75.474 kW
+QB/QA=0.653003</pre></div>
+<p>Siguen <samp>WT=15205.7 kW</samp>, <samp>Wneta=15130.2 kW</samp>, <samp>QA=43603.3 kW</samp>, <samp>QB=-28473.1 kW</samp>, <samp>cvWn=2.99797</samp>, <samp>cvWT=2.98309</samp>, <samp>wT=1206.8</samp>, <samp>wB=-5.99</samp>, <samp>wneta=1200.81</samp>, <samp>qB=-2259.77</samp>; los estados <samp>h1=191.83</samp>, <samp>v1=0.001</samp>, <samp>h2=197.82</samp>, <samp>s3=7.1677</samp>, <samp>h3=3658.4</samp>, <samp>h4s=2271.27</samp>, <samp>x4s=86.9016 %</samp>, <samp>h4=2451.6</samp>, <samp>T4=45.81</samp>, y el eco <samp>etaT=87 %</samp>, <samp>etaB=100 %</samp>, <samp>bomba 0.001*dP</samp>, <samp>m=12.6 kg/s</samp>.</p></div>
+<div class="sub" id="s6-5"><h3><span class="num">6.5</span>Ejemplos de la Guía 1, parte C</h3>
+<p>Cada entrada termina con <kbd class="exe">EXE</kbd>; "<kbd class="exe">EXE</kbd>" solo significa aceptar el valor por defecto.</p>
+<div class="tbl"><table>
+<thead><tr><th>Caso</th><th>Entradas</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>C9 (bar)</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">125</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">500</span><span class="d">·</span><span class="v">0.05</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">20</span><span class="d">·</span><span class="v">10</span><span class="d">·</span><kbd class="exe">EXE</kbd></td><td><samp>eta=42.5976 %</samp>, <samp>QA=3191.42 kJ/kg</samp>, <samp>m=14.7116 kg/s</samp>, <samp>magua=644.145 kg/s</samp></td></tr>
+<tr><td>C10</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">20</span><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">0.1</span><span class="d">·</span><span class="v">0.9</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">4</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd></td><td><samp>T3=683.848 C</samp>, <samp>eta=38.9278 %</samp>, <samp>cvWT=2.73532</samp></td></tr>
+<tr><td>C11</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">17.5</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">450</span><span class="d">·</span><span class="v">0.015</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">45</span><span class="d">·</span><span class="v">15</span><span class="d">·</span><span class="v">75</span><span class="d">·</span><kbd class="exe">EXE</kbd></td><td><samp>eta=39.9148 %</samp>, <samp>m=39.3367 kg/s</samp>, <samp>Vagua=3885.66 m3/h</samp>; en la página 2, <samp>Qcomb=150320 kW</samp> y <samp>Vgas=14869 m3/h</samp></td></tr>
+<tr><td>C12</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">2</span><span class="d">·</span><span class="v">85</span><span class="d">·</span><span class="v">70</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">15</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">600</span><span class="d">·</span><span class="v">0.005</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">4</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd></td><td><samp>eta=37.7737 %</samp>, <samp>QB/QA=0.622263</samp></td></tr>
+<tr><td>C13</td><td class="seq">sección 6.4</td><td><samp>x4=94.4376 %</samp>, <samp>WB=-75.474 kW</samp>, <samp>eta=34.6997 %</samp></td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s6-6"><h3><span class="num">6.6</span>Diferencias con las respuestas de la guía</h3>
+<ul><li><strong>C9 b–d:</strong> la guía da 42.3 %, 14.82 kg/s y 653 kg/s, que implican h4 ≈ 1980 kJ/kg. Con s3 = 6.4618 a 5 kPa, A.5 da h4s = 1969.8, y el programa da 42.60 %, 14.71 kg/s y 644 kg/s (ver <code>docs/calibracion.md</code>). QA (3191.42) coincide.</li><li><strong>C10 c:</strong> el oficial 2.74 kg/kWh es 3600/wT (<samp>cvWT</samp>). Por la potencia neta da 2.78 (<samp>cvWn</samp>).</li><li><strong>C11 d:</strong> el gas natural se toma como metano (ΔHc 890.36 kJ/mol, Tabla B1), con <kbd class="exe">EXE</kbd> en <samp>dHc kJ/mol[890.36]?</samp>. Sin respuesta oficial.</li><li><strong>Bomba:</strong> C9 y la diapositiva 17 usan vf·ΔP; la solución de C13 usa 0.001·ΔP. Elige el perfil que use el enunciado o la solución de referencia.</li></ul></div>
+<div class="sub" id="s6-7"><h3><span class="num">6.7</span>Protecciones y rangos</h3>
+<ul><li><samp>fuera de rango</samp> vuelve a preguntar si P ≤ 0, x4 está fuera de 0–1 o η fuera de 1–100 %.</li><li><samp>FUERA TABLA: …</samp> aparece si el dato cae fuera de A.5 o A.6: <kbd class="exe">EXE</kbd> lo vuelve a pedir y 2 extrapola, con <samp>AVISO: extrapolado</samp> en la primera página.</li><li>Rangos: Pcond y Pcald dentro de A.5 (0.6113 kPa a 22.09 MPa) y T3 dentro de A.6 (hasta 60 MPa y 1300 °C). Sobre 22.09 MPa la caldera es supercrítica y T3 se lee de A.6.</li><li><samp>SIN MEMORIA: salir</samp> indica que la memoria de Python se llenó: sal y vuelve a abrir el programa.</li></ul></div>
+</section>
+<section id="s7">
+<h2><span class="num">7</span><span><code>psicro</code>: aire húmedo</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>PSICRO.py</code> → <kbd>F1</kbd> (RUN). Calcula el estado del aire húmedo con el formulario de Aire y Secado y la presión de vapor de la Tabla A1.</p>
+<div class="sub" id="s7-1"><h3><span class="num">7.1</span>Pantallas en orden</h3>
+<div class="tbl"><table>
+<thead><tr><th>Pregunta</th><th>Qué escribir</th></tr></thead>
+<tbody>
+<tr><td><samp>Unidad P[1]?</samp></td><td>Solo la primera vez: 1 kPa · 2 MPa · 3 bar · 4 atm · 5 mbar</td></tr>
+<tr><td><samp>P kPa[101.325]?</samp></td><td>La presión total. El defecto es 1 atm en la unidad elegida: <samp>[1]</samp> en atm, <samp>[1013.25]</samp> en mbar</td></tr>
+<tr><td><samp>Par[1]?</samp></td><td>Los dos datos que da el enunciado (tabla de 6.2). Va en dos páginas (1–4 y <samp>0 opciones 5-6</samp>); el 5 y el 6 valen desde la primera</td></tr>
+<tr><td>Los dos datos</td><td>Por ejemplo <samp>T C?</samp> y <samp>HR %?</samp></td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s7-2"><h3><span class="num">7.2</span>Pares</h3>
+<div class="tbl"><table>
+<thead><tr><th>Par</th><th>Pide</th><th>Cuándo</th></tr></thead>
+<tbody>
+<tr><td>1 T y HR</td><td><samp>T C</samp>, <samp>HR %</samp></td><td>Aire a T con humedad relativa; aire saturado a T con HR 100</td></tr>
+<tr><td>2 T y Tdp</td><td><samp>T C</samp>, <samp>Tdp C</samp></td><td>Con punto de rocío</td></tr>
+<tr><td>3 T y Tw</td><td><samp>T C</samp>, <samp>Tw C</samp></td><td>Con bulbo seco y bulbo húmedo</td></tr>
+<tr><td>4 T y H</td><td><samp>T C</samp>, <samp>H kg/kg</samp></td><td>Con humedad absoluta</td></tr>
+<tr><td>5 Tdp y HR</td><td><samp>Tdp C</samp>, <samp>HR %</samp></td><td>Rocío y humedad relativa, sin T (Guía 2-6)</td></tr>
+<tr><td>6 H y h</td><td><samp>H kg/kg</samp>, <samp>h kJ/kg</samp></td><td>T y demás de una mezcla adiabática (ver 8.3)</td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s7-3"><h3><span class="num">7.3</span>Resultados</h3>
+<p>Recorrido de la Guía 2-1 (24 °C, 60 %, 992.0 mbar): <strong>5 · 992 · 1 · 24 · 60</strong>.</p>
+<div class="screens"><figure><div class="screen"><pre class="lcd">T=24 C
+H=0.0114122 kg/kg
+HR=60 %
+h=53.1769 kJ/kg
+vH=0.874558 m3/kg
+Tdp=15.7636 C
+EXE&gt;</pre></div><figcaption>Página 1</figcaption></figure><figure><div class="screen"><pre class="lcd">Tw=18.5703 C
+Hm=0.0183864
+Hs=0.0192564 kg/kg
+Hms=0.0310243
+Pv=1.791 kPa
+Pvs=2.985 kPa
+EXE&gt;</pre></div><figcaption>Página 2</figcaption></figure><figure><div class="screen"><pre class="lcd">P=99.2 kPa
+par T y HR
+EXE&gt;</pre></div><figcaption>Página 3</figcaption></figure></div>
+<div class="tbl"><table>
+<thead><tr><th>Etiqueta</th><th>Qué es</th><th>Unidad</th></tr></thead>
+<tbody>
+<tr><td><samp>H</samp>, <samp>Hs</samp></td><td>Humedad absoluta y de saturación</td><td>kg agua/kg AS</td></tr>
+<tr><td><samp>Hm</samp>, <samp>Hms</samp></td><td>Humedad molar y molar de saturación</td><td>mol agua/mol AS</td></tr>
+<tr><td><samp>HR</samp></td><td>Humedad relativa</td><td>%</td></tr>
+<tr><td><samp>h</samp></td><td>Entalpía del aire húmedo</td><td>kJ/kg AS</td></tr>
+<tr><td><samp>vH</samp></td><td>Volumen húmedo específico</td><td>m³ AH/kg AS</td></tr>
+<tr><td><samp>Tdp</samp>, <samp>Tw</samp></td><td>Punto de rocío (TR en la guía) y bulbo húmedo</td><td>°C</td></tr>
+<tr><td><samp>Pv</samp>, <samp>Pvs</samp></td><td>Presión de vapor y de saturación a T</td><td>kPa</td></tr>
+</tbody></table></div>
+<p><strong>Fórmulas del formulario</strong></p>
+<ul><li>H = Pv/(P − Pv)·18/29 y Hm = Pv/(P − Pv); Hs y Hms usan Pvs en lugar de Pv.</li><li>HR = Pv/Pvs·100.</li><li>vH = (1/29 + H/18)·R·T/P, con R = 8.314 y T en K (+273.15).</li><li>h = (1.005 + 1.88H)·T + 2501H.</li><li><strong>Pvs:</strong> interpolación lineal en A1, que va de 0.0 a 80.9 °C cada 0.1 °C. El rocío es la T de A1 en la que Pvs = Pv.</li></ul>
+<p><strong>Bulbo húmedo:</strong> el formulario no trae fórmula; en clase se lee en el diagrama de humedad. <code>psicro</code> usa el balance de saturación adiabática con la h del curso y el agua que se evapora a 4.184·Tw:</p>
+<p>H = [Hs(Tw)·(2501 + 1.88·Tw − 4.184·Tw) − 1.005·(T − Tw)] / (2501 + 1.88·T − 4.184·Tw)</p>
+<p>En la Guía 2-3 da H = 0.010503, frente a 0.01051 con el método de Çengel. Tomar h constante daría 0.0113. Con T y otro dato, Tw se halla por bisección entre el rocío y T.</p></div>
+<div class="sub" id="s7-4"><h3><span class="num">7.4</span>Ejemplos de la Guía 2</h3>
+<div class="tbl"><table>
+<thead><tr><th>Ejercicio</th><th>Entradas</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>2-1</td><td class="seq"><span class="v">5</span> <span class="hint">(mbar)</span><span class="d">·</span><span class="v">992</span><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">24</span><span class="d">·</span><span class="v">60</span></td><td><samp>H=0.0114122</samp>, <samp>Hm=0.0183864</samp>, <samp>Hs=0.0192564</samp>, <samp>Hms=0.0310243</samp>, <samp>Tdp=15.7636</samp>, <samp>h=53.1769</samp></td></tr>
+<tr><td>2-2</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">2</span><span class="d">·</span><span class="v">18.5</span><span class="d">·</span><span class="v">13</span></td><td><samp>H=0.00931404</samp>, <samp>HR=70.3286</samp>, <samp>h=42.2109</samp>, <samp>vH=0.837579</samp></td></tr>
+<tr><td>2-3</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">69.5</span><span class="d">·</span><span class="v">30</span></td><td><samp>H=0.010503</samp>, <samp>h=97.4877</samp>, <samp>vH=0.985902</samp></td></tr>
+<tr><td>2-4</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">4</span><span class="d">·</span><span class="v">20</span><span class="d">·</span><span class="v">0.0100</span></td><td><samp>HR=68.6864</samp>, <samp>h=45.486</samp>, <samp>vH=0.842804</samp></td></tr>
+<tr><td>2-6 (aire exterior)</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">5</span><span class="d">·</span><span class="v">34</span><span class="d">·</span><span class="v">70</span></td><td><samp>T=40.5557</samp>, <samp>H=0.0344152</samp>, <samp>h=129.455</samp></td></tr>
+<tr><td>2-6 (enfriador)</td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">10</span><span class="d">·</span><span class="v">100</span></td><td><samp>H=0.00761468</samp>, <samp>h=29.2375</samp></td></tr>
+</tbody></table></div>
+<p>La Guía 2 no trae respuestas oficiales. Estos valores salen de las fórmulas del formulario, comprobadas en <code>tests/test_zpsy.py</code>.</p></div>
+<div class="sub" id="s7-5"><h3><span class="num">7.5</span>Balances</h3>
+<p>Los balances (caudal, calentar, enfriar, condensar, humidificar y mezclar) los hace <code>aire</code> (sección 8) con los mismos estados. A mano, la T de una mezcla sale del par 6 (H y h) de <code>psicro</code>.</p></div>
+<div class="sub" id="s7-6"><h3><span class="num">7.6</span>Fuera de A1 y errores</h3>
+<ul><li><strong>Dato del par fuera de 0–80.9 °C</strong> (por ejemplo T = 85 con HR): aparece <samp>FUERA TABLA: T</samp>. <kbd class="exe">EXE</kbd> corrige y 2 extrapola con <samp>AVISO: extrapolado</samp>; la extrapolación sigue ln P lineal en 1/T.</li><li><strong>Solo un resultado fuera de A1:</strong> con aire a 94 °C, HR, Hs, Hms, Tw y Pvs salen <samp>-</samp> con <samp>AVISO: - fuera de A1</samp>; H, h y vH valen. Con un rocío bajo 0 °C, <samp>Tdp</samp> sale <samp>-</samp>.</li><li><strong><samp>ERROR: Tdp&gt;T</samp> o <samp>ERROR: Tw&gt;T</samp>:</strong> el rocío o el bulbo húmedo no pueden superar la T del aire.</li><li><strong><samp>ERROR: HR&gt;100</samp>:</strong> la H dada es mayor que la de saturación a esa T.</li><li><strong>Otra vez:</strong> recuerda P, el par y los datos, así que para el siguiente estado solo tecleas lo que cambia.</li></ul></div>
+</section>
+<section id="s8">
+<h2><span class="num">8</span><span><code>aire</code>: balances de aire húmedo</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>AIRE.py</code> → <kbd>F1</kbd> (RUN). Resuelve los balances de materia y energía del acondicionamiento de aire con las fórmulas del formulario de Aire y Secado. Los estados del aire salen de los mismos cálculos que <code>psicro</code> (sección 7).</p>
+<p><strong>Cómo se usa:</strong> numera las corrientes como en la figura del problema (A1 a A9). Define cada corriente con dos datos y luego aplica los equipos entre ellas: el programa guarda sus estados y caudales hasta que sales con 9.</p>
+<div class="sub" id="s8-1"><h3><span class="num">8.1</span>Al abrir</h3>
+<div class="tbl"><table>
+<thead><tr><th>Pregunta</th><th>Qué escribir</th></tr></thead>
+<tbody>
+<tr><td><samp>Unidad P[1]?</samp> y <samp>P kPa[101.325]?</samp></td><td>Como en <code>psicro</code>: con 4 (atm) y <kbd class="exe">EXE</kbd> queda 1 atm</td></tr>
+<tr><td><samp>Tiempo[1]?</samp></td><td>1 h · 2 min · 3 s. Es la unidad de <strong>todos</strong> los flujos: kg/min, m3/min y kJ/min. Con s, Q sale en kW</td></tr>
+</tbody></table></div>
+<p>Después aparece el menú. La primera vez, arriba queda el eco de <samp>Tiempo</samp>. Al volver con Fin, la primera línea muestra la presión y el tiempo elegidos:</p>
+<div class="screen"><pre class="lcd">aire 101.325kPa /min
+1 corriente
+2 caudal
+3 proceso
+4 mezcla
+5 ver
+Aire[1]?</pre></div>
+<p>Para cambiar P o el tiempo, sal con 9 y vuelve a abrir el programa.</p></div>
+<div class="sub" id="s8-2"><h3><span class="num">8.2</span>Opciones</h3>
+<div class="tbl"><table>
+<thead><tr><th>Opción</th><th>Pide</th><th>Muestra</th></tr></thead>
+<tbody>
+<tr><td>1 corriente</td><td><samp>A[n]?</samp> (1 a 9; sugiere la siguiente), <samp>Par[1]?</samp> y los dos datos</td><td>T, H, HR, h, vH y Tdp; en la página 2, Tw y el eco (<samp>A2 H y HR</samp>)</td></tr>
+<tr><td>2 caudal</td><td><samp>A[n]?</samp>, <samp>Dato[1]?</samp> (1 V · 2 mAS · 3 mAH) y el valor</td><td>mAS, mAH y V. Si la corriente salió de una mezcla, también mAS y V de cada entrada (<samp>mA2</samp>, <samp>VA2</samp>)</td></tr>
+<tr><td>3 proceso</td><td><samp>de A</samp>, <samp>a A</samp> (sugiere la siguiente), <samp>Dato[1]?</samp> (1 mAS · 2 agua · 3 Q) y el valor; <samp>T agua C</samp> si cambia la H</td><td>mAS, agua, Q, Qa y la dirección (<samp>condensa, Q sale</samp>)</td></tr>
+<tr><td>4 mezcla</td><td><samp>entra A</samp>, <samp>y A</samp>, <samp>sale A</samp> y <samp>Dato[1]?</samp> (8.4)</td><td>x de cada entrada, el estado de la salida y los caudales, si se conocen</td></tr>
+<tr><td>5 ver</td><td><samp>A[n]?</samp></td><td>Lo guardado de esa corriente: estado, caudal y de qué mezcla salió</td></tr>
+</tbody></table></div>
+<p><strong>Pares de <code>aire</code>:</strong> 1 T y HR · 2 T y Tdp · 3 T y Tw · 4 T y H · 5 Tdp y HR · <strong>6 H y HR</strong> · <strong>7 HR, h de A</strong> · <strong>8 T, H de A</strong>. El menú <samp>Par</samp> va en dos páginas, 1–4 y 5–8: 0 muestra la otra, y cualquier número vale en las dos (3.4).</p>
+<ul><li><strong>6 H y HR:</strong> el aire que sale saturado (HR 100) con una H conocida, como el que sale del enfriador de la Guía 2-3 con la H del aire final.</li><li><strong>7 HR, h de A:</strong> la h de otra corriente con la HR dada: la salida de un secador adiabático (sección 9).</li><li><strong>Pares 7 y 8:</strong> <samp>de A</samp> sugiere la última corriente definida (la de una mezcla incluida).</li><li><strong>8 T, H de A:</strong> la H de otra corriente con la T dada: la salida de un calentador o de un enfriador que no condensa. Enlaza los caudales: cuando una de las dos recibe su mAS, la otra lo toma si no tenía. El eco dice de dónde salió (<samp>A3 T, H de A2</samp>).</li></ul>
+<p>El par H y h de <code>psicro</code> no está porque lo usa la mezcla.</p>
+<p><strong>Proceso:</strong> sirve para cualquier equipo con una entrada y una salida de aire: calentador, enfriador, enfriador con condensado, humidificador y el lado del aire de un secador. Si no conoces mAS pero sí el agua o el calor, elige ese dato y el programa despeja mAS.</p></div>
+<div class="sub" id="s8-3"><h3><span class="num">8.3</span>Fórmulas</h3>
+<ul><li><strong>Caudal:</strong> V = mAS·vH (con el vH de la corriente donde se mide V) y mAH = mAS·(1 + H).</li><li><strong>Agua:</strong> agua = mAS·(H2 − H1). <strong>Positiva:</strong> el aire gana agua (humidificador, secador). <strong>Negativa:</strong> condensa.</li><li><strong>Calor:</strong> Q = mAS·(h2 − h1), como el formulario. <strong>Positivo:</strong> entra calor. <strong>Negativo:</strong> sale.</li><li><strong>Qa:</strong> el mismo balance con la entalpía del agua líquida que entra o sale, con la referencia del curso (agua líquida a 0 °C): Qa = Q − agua·4.184·Tagua. Con condensado, el agua se lleva su entalpía y el calor retirado es menor. La Guía 2-7f lo pide con el agua a 14 °C. <samp>T agua C</samp> ofrece la T de salida.</li><li><strong>Mezcla adiabática</strong>, con x = fracción de la primera entrada en base aire seco:
+<ul><li>H3 = x·H1 + (1 − x)·H2 y h3 = x·h1 + (1 − x)·h2;</li><li>T3 = (h3 − 2501·H3)/(1.005 + 1.88·H3).</li></ul></li><li><strong>Fracción por balance de H:</strong> x = (H3 − H2)/(H1 − H2).</li></ul></div>
+<div class="sub" id="s8-4"><h3><span class="num">8.4</span>Dato de la mezcla</h3>
+<div class="tbl"><table>
+<thead><tr><th>Dato</th><th>Pide</th><th>Cuándo</th></tr></thead>
+<tbody>
+<tr><td>1 caudales</td><td><samp>mAS A1</samp>, <samp>mAS A2</samp></td><td>Se conocen los caudales de las dos entradas</td></tr>
+<tr><td>2 fraccion A1</td><td><samp>x A1[0.5]?</samp></td><td><strong>Reciclo:</strong> si recircula el 25 % de la corriente que sale del último equipo del circuito, el reciclo es el 25 % del aire que pasa por la mezcla (x del reciclo = 0.25)</td></tr>
+<tr><td>3 H mezcla</td><td><samp>H mezcla?</samp></td><td>Se conoce la H de la mezcla, no su T (Guía 2-7)</td></tr>
+<tr><td>4 A3 conocida</td><td>Nada: usa la H de la salida ya definida</td><td><strong>Derivación</strong> con la salida conocida (Guía 2-5). La salida no cambia; <samp>xhA3</samp> repite la cuenta con h, solo para comparar</td></tr>
+</tbody></table></div>
+<p><strong>Caudales de la mezcla:</strong> si conoces el caudal de la salida (opción 2 sobre la salida, después de la mezcla), el programa muestra el de cada entrada: mA1 = x·mA3. Lo guarda en las entradas que no tenían caudal.</p></div>
+<div class="sub" id="s8-5"><h3><span class="num">8.5</span>Recorrido paso a paso: Guía 2-3</h3>
+<p>Aire a 32 °C y 70 % pasa por un enfriador, donde condensa, y luego por un calentador hasta 69.5 °C con bulbo húmedo de 30 °C, a razón de 150 m³/min y 1 atm.</p>
+<div class="tbl"><table>
+<thead><tr><th>Paso</th><th>Tecleas</th><th>Sale</th></tr></thead>
+<tbody>
+<tr><td>Al abrir</td><td class="seq"><span class="v">4</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">2</span></td><td>atm, 1 atm, por minuto</td></tr>
+<tr><td>A1: aire exterior</td><td class="seq"><span class="v">1</span><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">32</span><span class="d">·</span><span class="v">70</span></td><td><samp>H=0.0210958 kg/kg</samp>, <samp>h=86.1897 kJ/kg</samp></td></tr>
+<tr><td>A3: aire final</td><td class="seq"><span class="v">1</span><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">69.5</span><span class="d">·</span><span class="v">30</span></td><td><samp>H=0.010503 kg/kg</samp>, <samp>h=97.4877 kJ/kg</samp>, <samp>vH=0.985902 m3/kg</samp></td></tr>
+<tr><td>A2: sale del enfriador saturado con la H de A3</td><td class="seq"><span class="v">1</span><span class="d">·</span><span class="v">2</span><span class="d">·</span><span class="v">6</span><span class="d">·</span><span class="v">0.010503</span><span class="d">·</span><span class="v">100</span></td><td><samp>T=14.8276 C</samp>, <samp>h=41.4626 kJ/kg</samp></td></tr>
+<tr><td>Caudal de A3</td><td class="seq"><span class="v">2</span><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">150</span></td><td><samp>mAS=152.145 kg/min</samp></td></tr>
+<tr><td>Calentador A2 → A3</td><td class="seq"><span class="v">3</span><span class="d">·</span><span class="v">2</span><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">1</span><span class="d">·</span><kbd class="exe">EXE</kbd></td><td><samp>Q=8523.94 kJ/min</samp>, <samp>Q entra</samp></td></tr>
+<tr><td>Enfriador A1 → A2</td><td class="seq"><span class="v">3</span><span class="d">·</span><span class="v">1</span><span class="d">·</span><span class="v">2</span><span class="d">·</span><span class="v">1</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd></td><td>La pantalla de abajo</td></tr>
+</tbody></table></div>
+<p>Entre pasos aparecen <samp>EXE&gt;</samp> y <samp>Fin[1]?</samp>: responde <kbd class="exe">EXE</kbd> a ambos.</p>
+<div class="screen"><pre class="lcd">mAS=152.145 kg/min
+agua=-1.61164 kg/min
+Q=-6805.01 kJ/min
+Qa=-6705.02 kJ/min
+condensa, Q sale
+A1-&gt;A2
+EXE&gt;</pre></div>
+<p>Respuestas: condensan <strong>1.61 kg/min</strong> de agua y el enfriador retira <strong>6805 kJ/min</strong> (6705 kJ/min si se descuenta la entalpía del condensado a 14.8 °C).</p></div>
+<div class="sub" id="s8-6"><h3><span class="num">8.6</span>Ejemplos de la Guía 2</h3>
+<p>Todos a 1 atm (al abrir: 4 · <kbd class="exe">EXE</kbd>). "1: A5 · 4 · 40 · 0.0140" significa opción 1, corriente 5, par 4 y los dos datos.</p>
+<div class="tbl"><table>
+<thead><tr><th>Ejercicio</th><th>Pasos</th><th>Resultados</th></tr></thead>
+<tbody>
+<tr><td>2-4 (h)</td><td>1: A1 · 4 · 20 · 0.0100 → 1: A5 · 4 · 40 · 0.0140 → 2: A5 · 3 (mAH) · 2000 → 3: 1 → 5 · 1 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> → 5: A1 → 4: 1 + 5 → 3 · 2 · 0.75</td><td>Agua al humidificador 7.88955 kg/h; Q global 60711.6 kJ/h (entra); V de A1 1662.34 m3/h; H a la entrada del humidificador 0.011</td></tr>
+<tr><td>2-5 (h)</td><td>1: A1 30/50, A3 12/100, A4 21/70 y A5 30/50 (la parte derivada) → 2: A4 · 1 · 600 → 4: 3 + 5 → 4 · 4 → 3: 1 → 3 · 1 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd></td><td>Fracción al enfriador 0.531762; condensado 1.72353 kg/h; Q −11334.6 kJ/h (sale)</td></tr>
+<tr><td>2-6 (h)</td><td>1: A1 · 5 · 34 · 70 (exterior), A3 · 3 · 27 · 20 (salida del proceso) y A2 · 1 · 10 · 100 (enfriador) → 2: A2 · 1 · 3400 → 3: 2 → 3 · 1 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> → 4: 1 + 3 → 4 · 2 · 0.2 → 3: 4 → 2 · 1 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> → 2: A4 · 2 · <kbd class="exe">EXE</kbd></td><td>Vapor 17.2872 kg/h; Q del proceso 116762 kJ/h (entra); condensado 36.3019 kg/h; aire exterior 785.517 m3/h</td></tr>
+<tr><td>2-7 (min)</td><td>1: A1 31/70, A2 14/100 y A3 · 2 · 72 · 25 → 4: 2 + 3 → 4 · 3 · 0.0140 → 2: A4 · 1 · 600 → 3: 1 → 2 · 1 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> → 5: A1</td><td>T de la mezcla 37.5534 °C; A3 270.269 m3/min; condensado 3.97407 kg/min; Qa −16888 kJ/min; A1 354.691 m3/min</td></tr>
+</tbody></table></div>
+<p>En la 2-6, el reciclo R tiene el estado de la salida C (A3): por eso la mezcla usa A3 directamente, con 20 % de aire fresco. En la 2-5, la parte derivada se define como A5 con los datos de A1, para que A1 quede con el caudal del enfriador.</p>
+<p>La Guía 2 no trae respuestas oficiales. Estos valores salen de las fórmulas del formulario y coinciden con un cálculo independiente (<code>pc/refaire.py</code>, probado en <code>tests/test_aire.py</code>).</p></div>
+<div class="sub" id="s8-7"><h3><span class="num">8.7</span>Notas y errores</h3>
+<ul><li><strong>mAS por defecto en un proceso:</strong> el de la salida si se conoce; si no, el de la entrada. El proceso guarda su mAS en las dos corrientes.</li><li><strong>Redefinir una corriente</strong> (opción 1) borra su caudal y su mezcla.</li><li><strong>H igual en menos de 1e-6</strong>, por ejemplo la H copiada con 6 cifras: el proceso no tiene agua y no pregunta <samp>T agua</samp>.</li><li><strong><samp>ERROR: falta A3</samp>:</strong> la corriente no está definida. Defínela con la opción 1.</li><li><strong><samp>ERROR: x fuera 0-1</samp>:</strong> la H de la mezcla no está entre las de sus entradas.</li><li><strong><samp>ERROR: dH=0</samp> o <samp>dh=0</samp>:</strong> no se puede despejar mAS del agua o del calor si la H o la h no cambian.</li><li><strong><samp>ERROR: Hi=Hj</samp>:</strong> las dos entradas tienen la misma H; la fracción no se puede calcular por H.</li><li><strong><samp>ERROR: HR&gt;100</samp> en una mezcla:</strong> la mezcla quedaría sobresaturada (niebla).</li></ul></div>
+</section>
+<section id="s9">
+<h2><span class="num">9</span><span><code>secado</code>: secador continuo con aire caliente</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>SECADO.py</code> → <kbd>F1</kbd> (RUN). Es <code>aire</code> (sección 8) con una opción más: <strong>6 secador</strong>, el balance de materia y energía del secador entre dos corrientes de aire ya definidas. Al abrir pide P y la unidad de tiempo, como <code>aire</code>. La primera vez, el menú de 6 opciones va en dos páginas (1–4 y <samp>0 opciones 5-6</samp>); al volver con Fin cabe entero.</p>
+<div class="sub" id="s9-1"><h3><span class="num">9.1</span>Qué calcula</h3>
+<div class="tbl"><table>
+<thead><tr><th>Magnitud</th><th>Fórmula (formulario de Aire y Secado)</th></tr></thead>
+<tbody>
+<tr><td>Humedad del sólido</td><td>X (base seca) = agua/sólido seco · hum % (base húmeda) = 100·X/(1 + X)</td></tr>
+<tr><td>Agua transferida</td><td>agua = mSS·(X1 − X2) = mAS·(H2 − H1)</td></tr>
+<tr><td>Sólido</td><td>S1 = mSS·(1 + X1) entra · S2 = mSS·(1 + X2) sale</td></tr>
+<tr><td>Aire</td><td>V = mAS·vH a la entrada · Vn = mAS·vH(0 °C, 1 atm)</td></tr>
+<tr><td>Entalpía del sólido</td><td>hS = (cp ss + 4.184·X)·Ts, por kg de sólido seco</td></tr>
+<tr><td>Calor del secador</td><td>Q = mAS·(h2 − h1) + mSS·(hS2 − hS1). <strong>Negativo:</strong> se pierde</td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s9-2"><h3><span class="num">9.2</span>Pantallas de la opción 6</h3>
+<ol><li><samp>aire ent A</samp> · <samp>aire sal A</samp> (sugiere la siguiente). La H de la salida debe ser mayor.</li><li><samp>Humedad[1]?</samp>: 1 % base húmeda · 2 X base seca; luego <samp>hum ent %</samp> o <samp>X ent kg/kg</samp>.</li><li><samp>Incognita[1]?</samp>:
+<ul><li><strong>1 flujos:</strong> pide la humedad de salida y un dato: 1 S1 · 2 S2 · 3 mSS · 4 mAS · 5 V de la entrada · 6 Vn (m³ a 0 °C y 1 atm). Este menú va en dos páginas (1–4 y <samp>0 opciones 5-6</samp>); el 5 y el 6 valen desde la primera.</li><li><strong>2 hum salida:</strong> la humedad de salida sale del aire. Pide el sólido (1 S1 · 2 mSS) y el aire (1 mAS · 2 V · 3 Vn).</li></ul></li><li><samp>Energia[1]?</samp>: 1 Q (pide <samp>cp ss</samp>, <samp>Ts ent</samp>, <samp>Ts sal</samp>) · 2 Ts sal (pide <samp>cp ss</samp>, <samp>Ts ent</samp> y <samp>Q</samp>; <kbd class="exe">EXE</kbd> = 0, secador aislado) · 3 no.</li></ol>
+<p>Los datos aceptan cuentas: <span class="v">11.6*100</span> (m³ por kg × kg/h), <span class="v">10000/24</span> (t/día a kg/h), <span class="v">2.5*100*60</span> (baldosas/min a kg/h).</p></div>
+<div class="sub" id="s9-3"><h3><span class="num">9.3</span>Resultados</h3>
+<ul><li><strong>Primera página:</strong> <samp>agua</samp>, <samp>S2</samp>, <samp>mAS</samp>, <samp>VA</samp> de la entrada, <samp>Q</samp> (o <samp>Ts2</samp>; sin energía, <samp>mAH</samp> de la salida) y <samp>S1</samp> (o <samp>hum2</samp> si era la incógnita).</li><li><strong>Página 2:</strong> <samp>A1-&gt;A2 secador</samp> y los caudales enlazados (<samp>mA1</samp>, <samp>VA1</samp>…), si los hay. Sin enlaces, esa línea encabeza la página siguiente.</li><li><strong>Después:</strong> <samp>Q sale (pierde)</samp>, <samp>Q entra</samp> o <samp>Q=0: aislado</samp>; Qaire, Qsol, mAH y V de la salida, mSS, X1, X2, hum1, hum2, H de cada corriente, cp, Ts1, Ts2 y Q.</li><li><strong>Caudal enlazado:</strong> el mAS queda en las dos corrientes y pasa a las que están enlazadas con la entrada: la corriente de la que copió H (par 8, <samp>T, H de A</samp>) y, si esa salió de una mezcla, sus entradas (<samp>mA1</samp>, <samp>VA1</samp>). Así el calentador (opción 3) ya tiene su mAS por defecto y el aire fresco de un reciclo queda calculado.</li></ul>
+<p><strong>Pares nuevos de <code>aire</code> y <code>secado</code>:</strong> <strong>7 HR, h de A</strong> (salida de un secador adiabático: la h de la entrada con la HR dada) y <strong>8 T, H de A</strong> (salida de un calentador: la H de otra corriente con la T dada).</p></div>
+<div class="sub" id="s9-4"><h3><span class="num">9.4</span>Recorrido paso a paso: Guía 2-8</h3>
+<blockquote>150 kg/h de café con X 1.50 se secan hasta X 0.150. El aire entra a 46 °C con bulbo húmedo 30 °C y sale con HR 70 %, enfriándose en forma adiabática. Secador aislado; el café entra a 15 °C con cp 3 kJ/kg·°C.</blockquote>
+<div class="tbl"><table>
+<thead><tr><th>Pantalla</th><th>Tecleas</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td><samp>Unidad P[1]?</samp> · <samp>P atm[1]?</samp> · <samp>Tiempo[1]?</samp></td><td class="seq"><span class="v">4</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">1</span></td><td>1 atm, por hora</td></tr>
+<tr><td><samp>Secado[1]?</samp> · <samp>A[1]?</samp> · <samp>Par[1]?</samp></td><td class="seq"><span class="v">1</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3</span></td><td>A1 con bulbo seco y húmedo</td></tr>
+<tr><td><samp>T C?</samp> · <samp>Tw C?</samp></td><td class="seq"><span class="v">46</span><span class="d">·</span><span class="v">30</span></td><td></td></tr>
+<tr><td><samp>Secado[1]?</samp> · <samp>A[2]?</samp> · <samp>Par[3]?</samp></td><td class="seq"><span class="v">1</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">7</span></td><td>A2: HR con la h de A1</td></tr>
+<tr><td><samp>HR %?</samp> · <samp>h de A[1]?</samp></td><td class="seq"><span class="v">70</span><span class="d">·</span><kbd class="exe">EXE</kbd></td><td></td></tr>
+<tr><td><samp>Secado[1]?</samp> · <samp>aire ent A[1]?</samp> · <samp>aire sal A[2]?</samp></td><td class="seq"><span class="v">6</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd></td><td></td></tr>
+<tr><td><samp>Humedad[1]?</samp> · <samp>X ent kg/kg?</samp></td><td class="seq"><span class="v">2</span><span class="d">·</span><span class="v">1.5</span></td><td>Base seca</td></tr>
+<tr><td><samp>Incognita[1]?</samp> · <samp>X sal kg/kg?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">0.15</span></td><td></td></tr>
+<tr><td><samp>Dato[1]?</samp> · <samp>S1 kg/h?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">150</span></td><td>Café húmedo que entra</td></tr>
+<tr><td><samp>Energia[1]?</samp> · <samp>cp ss kJ/kgC?</samp> · <samp>Ts ent C?</samp> · <samp>Q kJ/h[0]?</samp></td><td class="seq"><span class="v">2</span><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">15</span><span class="d">·</span><kbd class="exe">EXE</kbd></td><td>T del sólido con Q = 0</td></tr>
+</tbody></table></div>
+<p>A2 (respuesta a): <samp>T=34.8107 C</samp>, <samp>H=0.0248323 kg/kg</samp>, <samp>Tw=29.8877 C</samp>. Primera página del secador:</p>
+<div class="screen"><pre class="lcd">agua=81 kg/h
+S2=69 kg/h
+mAS=17810.4 kg/h
+VA1=16608.5 m3/h
+Ts2=38.3559 C
+S1=150 kg/h</pre></div>
+<p>Siguen <samp>A1-&gt;A2 secador</samp>, <samp>Q=0: aislado</samp>, <samp>mAH2=18252.7 kg/h</samp>, <samp>VA2=16139.9 m3/h</samp>, <samp>mSS=60 kg/h</samp>, <samp>hum1=60 %</samp>, <samp>hum2=13.0435 %</samp>, <samp>H1=0.0202844</samp>, <samp>H2=0.0248323</samp> y el eco <samp>cp ss=3</samp>, <samp>Ts1=15 C</samp>, <samp>Ts2=38.3559 C</samp>, <samp>Q=0 kJ/h</samp>.</p></div>
+<div class="sub" id="s9-5"><h3><span class="num">9.5</span>Ejemplos de la Guía 2</h3>
+<div class="tbl"><table>
+<thead><tr><th>Ej.</th><th>Pasos (opción: datos)</th><th>Resultados</th></tr></thead>
+<tbody>
+<tr><td>2-7 (min)</td><td>1: A1 31/70, A2 14/100 y A3 · 2 · 72 · 25 → 4: 2 + 3 → 4 · 3 · 0.0140 → 1: A5 · 1 · 26 · 80 → 6: 4 → 5 · 1 · 30 · 1 · 15 · 5 · 600 · 1 · 2 · 15 · 25</td><td><samp>S2=9.12698 kg/min</samp>, <samp>mAH5=678.757 kg/min</samp>, <samp>Q=-2876.2 kJ/min</samp>; reparte <samp>VA3=270.269 m3/min</samp></td></tr>
+<tr><td>2-9 (h)</td><td>1: A1 · 3 · 90 · 30 · 1: A2 · 3 · 38 · 29 · 6: 1 → 2 · 1 · 40 · 2 · 1 · 100 · 3 · 11.6*100 · 1 · 1.2 · 30 · 65</td><td><samp>agua=29.0862 kg/h</samp>, <samp>S2=70.9138 kg/h</samp>, <samp>hum2=15.3903 %</samp> (no cumple), <samp>Q=-3194.64 kJ/h</samp></td></tr>
+<tr><td>2-10 (h)</td><td>1: A1 · 1 · 30 · 65 · 1: A2 · 8 · 62.5 · 1 · 1: A3 · 1 · 35 · 80 · 6: 2 → 3 · 1 · 26 · 1 · 9 · 2 · 10000/24 · 3 · 3: 1 → 2 · 1 · <kbd class="exe">EXE</kbd></td><td><samp>agua=95.7207 kg/h</samp>, <samp>VA2=8141.8 m3/h</samp>, calentador <samp>Q=281248 kJ/h</samp></td></tr>
+<tr><td>2-11 (h)</td><td>1: A1 · 1 · 18 · 85 · 1: A4 · 1 · 44 · 45 · 4: 1 + 4 → 2 · 2 · 0.2 · 1: A3 · 8 · 80 · 2 · 6: 3 → 4 · 1 · 7 · 1 · 0.5 · 1 · 2.5*100*60 · 3 · 3: 2 → 3 · 1 · <kbd class="exe">EXE</kbd></td><td><samp>T=38.9136 C</samp> (A2), <samp>H=0.0231243</samp> (A3), <samp>agua=979.899 kg/h</samp>, <samp>S2=14020.1 kg/h</samp> (2.33668 kg por baldosa), <samp>VA1=53918.5 m3/h</samp>, <samp>Q=1.38537e+07 kJ/h</samp></td></tr>
+<tr><td>2-12 (h)</td><td>1: A1 · 2 · 20 · 14 · 1: A4 · 4 · 55 · 0.04 · 4: 1 + 4 → 6 · 2 · 0.5 · 1: A2 · 8 · 32.5 · 6 · 1: A3 · 8 · 94 · 2 · 6: 3 → 4 · 1 · 10 · 1 · 2 · 1 · 1000 · 1 · 1.385 · 20 · 38 · 3: 2 → 3 · 1 · <kbd class="exe">EXE</kbd></td><td><samp>agua=81.6327 kg/h</samp>, <samp>mA1=2716.18 kg/h</samp>, calentador <samp>Q=351446 kJ/h</samp>, secador <samp>Q=6725.38 kJ/h</samp></td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s9-6"><h3><span class="num">9.6</span>Notas</h3>
+<ul><li><strong>Adiabático (2-8):</strong> se toma h constante (par 7). Con Tw constante, el aire ganaría la entalpía del agua líquida a 30 °C y el sólido aislado tendría que salir a −8 °C.</li><li><strong>2-12:</strong> con 50 % de reciclo la mezcla sale a 37.97 °C, no a los 32.5 °C del enunciado. El recorrido usa 32.5 °C con la H de la mezcla (A6 → A2). Con esos datos el secador recibe calor (+6725 kJ/h).</li><li><strong>Reciclo:</strong> la fracción del aire fresco en la mezcla es la del aire que se evacua: 1/5 en 2-11 y 1/2 en 2-12.</li><li><strong>Errores:</strong> <samp>H no sube</samp> · <samp>X2&gt;=X1</samp> · <samp>X2&lt;0</samp> (el aire se lleva más agua de la que trae el sólido) · <samp>hum 0-100</samp> · <samp>falta A3</samp>.</li></ul></div>
+</section>
+<section id="s10">
+<h2><span class="num">10</span><span><code>evap</code>: evaporadores</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>EVAP.py</code> → <kbd>F1</kbd> (RUN). Resuelve un evaporador simple, uno con derivación de la alimentación (G2-15), uno de doble efecto (G2-16) o uno con reciclo de parte del concentrado (EE2 2026-1, 602 y 606), con las tablas A.4 y A.5 para el vapor.</p>
+<div class="sub" id="s10-1"><h3><span class="num">10.1</span>Qué calcula</h3>
+<div class="tbl"><table>
+<thead><tr><th>Magnitud</th><th>Fórmula (formulario de Procesos Unitarios, T0 = 0 °C)</th></tr></thead>
+<tbody>
+<tr><td>Masa</td><td>F = C + V · F·xF = C·xC (x: fracción de sólidos)</td></tr>
+<tr><td>Entalpía de una solución</td><td>h = cp·T por kg (cp de la solución) · h = (cpS + 4.184·X)·T por kg de sólido, que por kg de mezcla es cp = x·cpS + (1 − x)·4.184</td></tr>
+<tr><td>Vapor producido</td><td>V saturado a la T del evaporador: hV = hg (A.4 por T o A.5 por P)</td></tr>
+<tr><td>Vapor de calefacción</td><td>Entra saturado y sale líquido saturado: λ = hfg a Ts o Ps</td></tr>
+<tr><td>Energía de un efecto</td><td>F·hF + S·λ = C·hC + V·hV + Qp. <strong>Qp positivo:</strong> se pierde</td></tr>
+<tr><td>Doble efecto</td><td>V1 calienta el efecto II con λ1 = hfg(T1); C1 alimenta el efecto II</td></tr>
+<tr><td>Reciclo</td><td><kbd>F1</kbd> fresca + R (al xC) = F2 (al xM) entra al evaporador; sale <kbd>F3</kbd> = R + P. P = <kbd>F1</kbd>·x1/xC, V = <kbd>F1</kbd> − P, F2 = V·xC/(xC − xM)</td></tr>
+</tbody></table></div>
+<p>El balance es lineal en la incógnita (Qp, S o V), así que sale directo.</p></div>
+<div class="sub" id="s10-2"><h3><span class="num">10.2</span>Pantallas en orden</h3>
+<ol><li><samp>Modo[1]?</samp>: 1 rápido · 2 revisar · 3 manual (tecleas hV y λ; el vapor de calefacción no pide T ni P).</li><li><samp>Tiempo[1]?</samp> (una vez): 1 h · 2 min · 3 s.</li><li><samp>Tipo[1]?</samp>: 1 simple · 2 derivacion · 3 doble efecto · 4 reciclo.</li><li><strong>Simple:</strong> <samp>F kg/h[0]?</samp>, <samp>C</samp>, <samp>V</samp>, <samp>xF %</samp>, <samp>xC %</samp>: <strong>0 o <kbd class="exe">EXE</kbd> = incógnita</strong>. Después <samp>cp[1]?</samp> (1 solución: <samp>cpF</samp>, <samp>cpC</samp> · 2 sólido: <samp>cp solido</samp>), <samp>TF C?</samp>, <samp>Evapor[1]?</samp> (1 por T · 2 por P), <samp>Tevap C?</samp> o <samp>Pevap</samp>, <samp>Incog[1]?</samp> (1 Qp · 2 S · 3 V), <samp>S</samp> y/o <samp>Qp</samp>, <samp>Vapor cal[1]?</samp> (1 por T · 2 por P) y <samp>Ts C?</samp> o <samp>Ps</samp>.</li><li><strong>Derivación:</strong> <samp>F0</samp> (0 = incógnita: pide <samp>P</samp>), <samp>x0 %</samp>, <samp>xC %</samp> (sale del evaporador), <samp>xP %</samp> (producto), cp, <samp>T0 C?</samp>, evaporador, <samp>Incog[2]?</samp> (1 Qp · 2 S) y el vapor de calefacción.</li><li><strong>Reciclo:</strong> <samp>F1 kg/h</samp> (fresca; 0 = incógnita: pide <samp>P</samp>), <samp>x1 %</samp>, <samp>xM %</samp> (la mezcla que entra al evaporador; 0: pide <samp>R</samp>), <samp>xC %</samp>, cp, <samp>TM C?</samp> (T de la mezcla), evaporador, <samp>Incog[1]?</samp> (1 Qp · 2 S) y el vapor de calefacción. La T del jugo fresco no se pide: el balance de energía es el del evaporador.</li><li><strong>Doble efecto:</strong> <samp>Incog[1]?</samp> (1 Q1 y Q2 · 2 S y x1), <samp>F</samp>, <samp>xF %</samp>, <samp>x1 %</samp> (solo con 1), <samp>x2 %</samp>, cp de F, 1 y 2, <samp>TF C?</samp>, <samp>Efectos[1]?</samp> (por T o por P) con <samp>T1</samp> y <samp>T2</samp>, <samp>S</samp> (con 1) o <samp>Q1</samp> y <samp>Q2</samp> (con 2) y el vapor de calefacción.</li></ol>
+<p>La unidad de P se pregunta la primera vez que hace falta (kPa por defecto).</p></div>
+<div class="sub" id="s10-3"><h3><span class="num">10.3</span>Resultados</h3>
+<ul><li><strong>Primera página:</strong> F, C, V, la incógnita (Qp con <samp>Qp&gt;0: se pierde</samp>, <samp>Qp&lt;0: entra</samp> o <samp>Qp=0: aislado</samp>, o S) y xC. En derivación: V, C, P, S o Qp, <kbd>F1</kbd> y F2. En doble efecto: C1, C2, V1, V2 y Q1 y Q2, o S y x1. En reciclo: P (producto) y xC, V, Qp o S y <samp>Slam</samp>; en la página 2, R, F2, <kbd>F3</kbd>, <kbd>F1</kbd>, x1 y xM.</li><li><strong>Después:</strong> hF, hC, hV, λ, los términos del balance (<samp>FhF</samp>, <samp>ChC</samp>, <samp>VhV</samp>, <samp>Slam</samp>, en kJ por unidad de tiempo), Tevap y Pevap, Ts y Ps, y el eco de los datos. En derivación también F0 y <samp>TP</samp>, la T del producto mezclado (solo con cp del sólido).</li></ul></div>
+<div class="sub" id="s10-4"><h3><span class="num">10.4</span>Recorrido paso a paso: Guía 2-13</h3>
+<blockquote>1000 kg/h de solución azucarada al 20 % y 50 °C (cp 3.79) salen al 35 % y 105 °C (cp 3.49); el vapor sale a 105 °C. Se usan 550 kg/h de vapor saturado a 2 bar que sale como líquido saturado. Pide C y las pérdidas.</blockquote>
+<div class="tbl"><table>
+<thead><tr><th>Pantalla</th><th>Tecleas</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td><samp>Modo[1]?</samp> · <samp>Tiempo[1]?</samp> · <samp>Tipo[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd></td><td>Tablas, por hora, simple</td></tr>
+<tr><td><samp>F kg/h[0]?</samp> · <samp>C</samp> · <samp>V</samp></td><td class="seq"><span class="v">1000</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd></td><td>C y V son incógnitas</td></tr>
+<tr><td><samp>xF %[0]?</samp> · <samp>xC %[0]?</samp></td><td class="seq"><span class="v">20</span><span class="d">·</span><span class="v">35</span></td><td></td></tr>
+<tr><td><samp>cp[1]?</samp> · <samp>cpF kJ/kgC?</samp> · <samp>cpC kJ/kgC?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">3.79</span><span class="d">·</span><span class="v">3.49</span></td><td>cp de cada solución</td></tr>
+<tr><td><samp>TF C?</samp> · <samp>Evapor[1]?</samp> · <samp>Tevap C?</samp></td><td class="seq"><span class="v">50</span><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">105</span></td><td></td></tr>
+<tr><td><samp>Incog[1]?</samp> · <samp>S kg/h?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">550</span></td><td>Se piden las pérdidas</td></tr>
+<tr><td><samp>Vapor cal[1]?</samp> · <samp>Unidad P[1]?</samp> · <samp>Ps bar?</samp></td><td class="seq"><span class="v">2</span><span class="d">·</span><span class="v">3</span><span class="d">·</span><span class="v">2</span></td><td>Vapor a 2 bar</td></tr>
+</tbody></table></div>
+<p>Primera página:</p>
+<div class="screen"><pre class="lcd">F=1000 kg/h
+C=571.429 kg/h
+V=428.571 kg/h
+Qp=40945 kJ/h
+Qp&gt;0: se pierde
+xC=35 %</pre></div>
+<p>Siguen <samp>xF=20 %</samp>, <samp>hF=189.5 kJ/kg</samp>, <samp>hC=366.45 kJ/kg</samp>, <samp>hV=2683.8 kJ/kg</samp>, <samp>lam=2201.9 kJ/kg</samp>, <samp>FhF=189500 kJ/h</samp>, <samp>ChC=209400 kJ/h</samp>, <samp>VhV=1.1502e+06 kJ/h</samp>, <samp>Slam=1.211e+06 kJ/h</samp>, <samp>Tevap=105 C</samp>, <samp>Pevap=120.82 kPa</samp>, <samp>Ts=120.23 C</samp>, <samp>Ps=200 kPa</samp>, <samp>TF=50 C</samp> y <samp>S=550 kg/h</samp>.</p></div>
+<div class="sub" id="s10-5"><h3><span class="num">10.5</span>Ejemplos de la Guía 2</h3>
+<div class="tbl"><table>
+<thead><tr><th>Ej.</th><th>Teclas</th><th>Resultados</th></tr></thead>
+<tbody>
+<tr><td>2-14</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 70 · <kbd class="exe">EXE</kbd> · 10.9 · 40.1 · 2 · 2.092 · 16 · <kbd class="exe">EXE</kbd> · 41 · 2 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 120</td><td><samp>F=257.523 kg/h</samp>, <samp>V=187.523 kg/h</samp>, <samp>S=216.278 kg/h</samp></td></tr>
+<tr><td>2-15</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 2 · 2000 · 12.5 · 58 · 42 · 2 · 2.0 · 20 · <kbd class="exe">EXE</kbd> · 55 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 2 · <kbd class="exe">EXE</kbd> · 125</td><td><samp>V=1404.76 kg/h</samp>, <samp>C=385.924 kg/h</samp>, <samp>P=595.238 kg/h</samp>, <samp>S=1595.49 kg/h</samp>, <samp>F1=1790.69 kg/h</samp>, <samp>F2=209.314 kg/h</samp>; en la página 2, <samp>TP=40.2649 C</samp></td></tr>
+<tr><td>2-16</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 3 · <kbd class="exe">EXE</kbd> · 750 · 14 · 21 · 42 · <kbd class="exe">EXE</kbd> · 3.83 · 3.74 · 3.26 · 50 · <kbd class="exe">EXE</kbd> · 110 · 100 · 340 · <kbd class="exe">EXE</kbd> · 120</td><td><samp>C1=500 kg/h</samp>, <samp>C2=250 kg/h</samp>, <samp>V1=250 kg/h</samp>, <samp>V2=250 kg/h</samp>, <samp>Q1=13934 kJ/h</samp>, <samp>Q2=12725 kJ/h</samp></td></tr>
+<tr><td>EE2 602</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 4 · 2000 · 15 · 32 · 42 · 2 · 1.46 · 30 · <kbd class="exe">EXE</kbd> · 60 · <kbd class="exe">EXE</kbd> · 1650 · <kbd class="exe">EXE</kbd> · 120</td><td><samp>P=714.286 kg/h</samp>, <samp>xC=42 %</samp>, <samp>V=1285.71 kg/h</samp>, <samp>Qp=65259.9 kJ/h</samp>, <samp>Slam=3.6343e+06 kJ/h</samp>; en la página 2, <samp>R=3400 kg/h</samp>, <samp>F2=5400 kg/h</samp>, <samp>F3=4114.29 kg/h</samp></td></tr>
+<tr><td>EE2 618</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 1000 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 20 · 35 · <kbd class="exe">EXE</kbd> · 3.79 · 3.49 · 60 · <kbd class="exe">EXE</kbd> · 105 · <kbd class="exe">EXE</kbd> · 600 · <kbd class="exe">EXE</kbd> · 125</td><td><samp>C=571.429 kg/h</samp>, <samp>V=428.571 kg/h</samp>, <samp>Qp=180900 kJ/h</samp> (oficial 180 906, que redondea HC y HV)</td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s10-6"><h3><span class="num">10.6</span>Notas</h3>
+<ul><li><strong>Referencia (2-14 d):</strong> T0 = 0 °C, con agua líquida y sólido a 0 °C, igual que A.4 (hf = 0).</li><li><strong>2-15 c):</strong> con vapor a 100 kPa λ sube de 2241.0 a 2258.0 kJ/kg y basta menos vapor (S = 1583.48 kg/h). Pero condensa a 99.6 °C en vez de 106 °C, con menos diferencia de T frente a la solución a 55 °C.</li><li><strong>Por componentes contra cp de mezcla:</strong> son la misma entalpía por kg; el programa usa el cp que dé el enunciado.</li><li><strong>"Flujo de energía involucrado en el evaporador"</strong> (EE2 602 y 606): con S dado, la incógnita es Qp, como en 618 c). El calor que entrega el vapor es <samp>Slam</samp>.</li><li><strong>Errores:</strong> <samp>faltan datos</samp> (la masa no cierra) · <samp>masa imposible</samp> (C ≤ 0, V &lt; 0 o x &gt; 100 %) · <samp>xC &lt; xF</samp> · <samp>x0 &lt; xP &lt; xC</samp> · <samp>x1 &lt; xM &lt; xC</samp>.</li></ul></div>
+</section>
+<section id="s11">
+<h2><span class="num">11</span><span><code>combus</code>: combustión</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>COMBUS.py</code> → <kbd>F1</kbd> (RUN). Resuelve la combustión de un combustible molar (gases de B1) o dado por análisis en masa, con aire seco o húmedo, completa o con parte del C a CO, y con las Tablas B1, B2 y B3.</p>
+<div class="sub" id="s11-1"><h3><span class="num">11.1</span>Qué calcula</h3>
+<div class="tbl"><table>
+<thead><tr><th>Magnitud</th><th>Fórmula (formulario y Semana_9_10_A, referencia 25 °C)</th></tr></thead>
+<tbody>
+<tr><td>O2 teórico</td><td>O2t = Σ n (C + H/4 + S − O/2), con los átomos de cada especie del combustible</td></tr>
+<tr><td>Aire</td><td>Aire seco = (1 + exc)·O2t/0.21 (21 % O2, 79 % N2); agua del aire = Hm·aire seco, con Hm = y/(1 − y). Con el volumen de aire húmedo: n = P·V/(R·T) y aire seco = n/(1 + Hm)</td></tr>
+<tr><td>Humos</td><td>CO2 = C, H2O = H/2 + agua del combustible + agua del aire, SO2 = S, N2 = N/2 + 0.79·aire, O2 = 0.21·aire − O2 consumido</td></tr>
+<tr><td>Calor de reacción</td><td>ΔHrx = Σ n ΔHf productos − Σ n ΔHf reactivos (B1), con H2O(g) −241.83 kJ/mol</td></tr>
+<tr><td>Con PCS</td><td>ΔHrx = −PCS·m + 44.01·(agua formada + agua del combustible) + 282.99·nCO</td></tr>
+<tr><td>Calores sensibles</td><td>ΔH de 25 °C a T: B3 interpolada (aire seco con la columna Aire); ∫cp de B2 bajo 25 °C o para gases sin columna en B3</td></tr>
+<tr><td>Balance</td><td>Q = ΔH humos + ΔHrx − ΔH combustible − ΔH aire. <strong>Q negativo: el horno entrega calor</strong></td></tr>
+<tr><td>Volumen</td><td>V = n·8.314·(T + 273.15)/P (kmol y kPa: m³). A CN: 0 °C y 101.325 kPa</td></tr>
+<tr><td>% en masa</td><td>Humos secos con M de B1: CO2 44.01, CO 28.01, O2 32.00, N2 28.02, SO2 64.07</td></tr>
+</tbody></table></div>
+<p>El formulario escribe ΣΔH + Q = 0, con el signo contrario; el programa lo aclara con <samp>Q&lt;0: sale calor</samp>.</p></div>
+<div class="sub" id="s11-2"><h3><span class="num">11.2</span>Pantallas en orden</h3>
+<ol><li><samp>Tiempo[1]?</samp> (una vez): 1 h · 2 min · 3 s · 4 lote (por galón o por m³ de combustible, sin tiempo). Los flujos van en esa unidad, y Q en MJ y kJ por esa unidad (MW y kW con s).</li><li><samp>Unidad P[4]?</samp> (una vez, atm) y <samp>P atm[1]?</samp>.</li><li><samp>Comb[1]?</samp>: 1 molar · 2 masa.
+<ul><li><strong>Molar:</strong> la lista de especies (24, de a 4 por página; cualquier número sirve en cualquier página) y <samp>% mol</samp>, que ofrece entre corchetes lo que falta para 100. Se repite hasta sumar 100.</li><li><strong>Masa:</strong> <samp>C %</samp>, <samp>H %</samp>, <samp>O %</samp>, <samp>N %</samp>, <samp>S %</samp> y <samp>H2O %</samp> (<kbd class="exe">EXE</kbd> = 0). El resto es inerte y no entra al balance.</li></ul></li><li><samp>Base[1]?</samp>: molar 1 kmol · 2 kg · 3 m3 (a Tc y P); masa 1 kmol (pide <samp>M kg/kmol</samp>) · 2 kg · 3 L (pide <samp>rho kg/L</samp>). Luego <samp>F</samp> y <samp>Tc C[25]?</samp>.</li><li><strong>Solo en masa:</strong> <samp>cp kJ/kgC[0]?</samp> si Tc no es 25 (0 = sin calor sensible) y <samp>Hrx[1]?</samp>: 1 ΔHf de B1 (elementos en 0) · 2 PCS (<samp>PCS MJ/kg?</samp>).</li><li><samp>Aire[1]?</samp>: 1 <samp>exc %</samp> · 2 <samp>Vaire/Vc</samp> (m³ de aire húmedo por m³ de combustible, cada uno a su T) · 3 <samp>V aire m3</samp> (<samp>Va m3/h?</samp>: el aire húmedo total a Ta y P). Luego <samp>Ta C[25]?</samp>.</li><li><samp>Humedad[1]?</samp>: 1 <samp>Hm mol/mol</samp> · 2 <samp>y %</samp> (en volumen) · 3 <samp>HR %</samp> (Pvs de A1 a Ta) · 4 seco.</li><li><samp>CO %C[0]?</samp> (% del C que sale como CO) y <samp>Th C?</samp> (humos).</li></ol>
+<div class="tbl"><table>
+<thead><tr><th>N.º</th><th>Especie</th><th>N.º</th><th>Especie</th><th>N.º</th><th>Especie</th><th>N.º</th><th>Especie</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>CH4</td><td>7</td><td>C6H14</td><td>13</td><td>C6H6</td><td>19</td><td>H2S</td></tr>
+<tr><td>2</td><td>C2H6</td><td>8</td><td>C7H16</td><td>14</td><td>C7H8</td><td>20</td><td>CO2</td></tr>
+<tr><td>3</td><td>C3H8</td><td>9</td><td>C8H18</td><td>15</td><td>C2H5OH</td><td>21</td><td>N2</td></tr>
+<tr><td>4</td><td>C4H10</td><td>10</td><td>C2H4</td><td>16</td><td>CH3OH</td><td>22</td><td>O2</td></tr>
+<tr><td>5</td><td>iC4H10</td><td>11</td><td>C3H6</td><td>17</td><td>CO</td><td>23</td><td>H2O</td></tr>
+<tr><td>6</td><td>C5H12</td><td>12</td><td>C2H2</td><td>18</td><td>H2</td><td>24</td><td>Aire</td></tr>
+</tbody></table></div>
+<p>C7H16 y C8H18 no están en B2: solo pueden entrar a 25 °C.</p></div>
+<div class="sub" id="s11-3"><h3><span class="num">11.3</span>Resultados</h3>
+<ul><li><strong>Primera página:</strong> <samp>Vaire</samp> (aire húmedo a Ta y P), <samp>Q</samp> en MJ con su signo, <samp>O2t</samp>, <samp>exc</samp> y <samp>nc</samp> (kmol de combustible) o <samp>mc</samp> (kg).</li><li><strong>Página 2:</strong> <samp>Humos secos:</samp> en % mol (CO2, CO, O2, N2 y SO2, los que salen).</li><li><strong>Página 3:</strong> kmol de cada gas de los humos (el <samp>O2</samp> es el que se va en los humos) y <samp>ns</samp> (humos secos).</li><li><strong>Página 4:</strong> <samp>Humos humedos:</samp> en %, con H2O.</li><li><strong>Página 5:</strong> <samp>nh</samp> (humos húmedos), <samp>Vhum</samp> (humos a Th y P), <samp>Vcn</samp> (a CN: 0 °C y 1 atm), <samp>H2O/sec</samp> (mol de agua por mol de humos secos), <samp>Trocio</samp> (rocío de los humos, con A1) y <samp>N2/aire</samp> (por mol de aire húmedo).</li><li><strong>Página 6:</strong> <samp>Hcomb</samp>, <samp>Haire</samp>, <samp>Hrx</samp>, <samp>Hhum</samp> (MJ), <samp>Q</samp> en kJ y, por hora, <samp>Qd</samp> en kJ/d.</li><li><strong>Página 7:</strong> <samp>Secos % masa:</samp> (<samp>%m</samp>), con las M de B1.</li><li><strong>Página 8:</strong> <samp>exc2</samp> (solo con <samp>Vaire/Vc</samp>: el exceso si los dos volúmenes estuvieran a la misma T), <samp>na</samp> (aire seco), <samp>H2Oa</samp> (agua del aire) y el eco de Tc, Ta, Th y P.</li></ul></div>
+<div class="sub" id="s11-4"><h3><span class="num">11.4</span>Recorrido paso a paso: Guía 3-1</h3>
+<blockquote>100 kmol/h de gas a 25 °C (60 % propano y 40 % butano) se queman con 20 % de exceso de aire a 75 °C y 1 atm, con 0.020 mol de agua por mol de aire seco. Los humos salen a 425 °C. Pide el aire húmedo en m³/h, los humos en base seca y el calor en MJ/h.</blockquote>
+<div class="tbl"><table>
+<thead><tr><th>Pantalla</th><th>Tecleas</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td><samp>Tiempo[1]?</samp> · <samp>Unidad P[4]?</samp> · <samp>P atm[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd><span class="d">·</span><kbd class="exe">EXE</kbd></td><td>Por hora, 1 atm</td></tr>
+<tr><td><samp>Comb[1]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd></td><td>Molar</td></tr>
+<tr><td><samp>Especie[1]?</samp> · <samp>% mol[100]?</samp></td><td class="seq"><span class="v">3</span><span class="d">·</span><span class="v">60</span></td><td>Propano</td></tr>
+<tr><td><samp>Especie[1]?</samp> · <samp>% mol[40]?</samp></td><td class="seq"><span class="v">4</span><span class="d">·</span><kbd class="exe">EXE</kbd></td><td>Butano: el resto</td></tr>
+<tr><td><samp>Base[1]?</samp> · <samp>F kmol/h?</samp> · <samp>Tc C[25]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">100</span><span class="d">·</span><kbd class="exe">EXE</kbd></td><td></td></tr>
+<tr><td><samp>Aire[1]?</samp> · <samp>exc %?</samp> · <samp>Ta C[25]?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">20</span><span class="d">·</span><span class="v">75</span></td><td></td></tr>
+<tr><td><samp>Humedad[1]?</samp> · <samp>Hm mol/mol?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">0.02</span></td><td></td></tr>
+<tr><td><samp>CO %C[0]?</samp> · <samp>Th C?</samp></td><td class="seq"><kbd class="exe">EXE</kbd><span class="d">·</span><span class="v">425</span></td><td>Completa</td></tr>
+</tbody></table></div>
+<p>Primera página:</p>
+<div class="screen"><pre class="lcd">Vaire=93241.7 m3/h
+Q=-189096 MJ/h
+Q&lt;0: sale calor
+O2t=560 kmol/h
+exc=20 %
+nc=100 kmol/h</pre></div>
+<p>Las páginas siguientes:</p>
+<div class="tbl"><table>
+<thead><tr><th>Página</th><th>Pantalla</th></tr></thead>
+<tbody>
+<tr><td>2</td><td><samp>Humos secos:</samp> <samp>CO2=11.4094 %</samp> <samp>O2=3.75839 %</samp> <samp>N2=84.8322 %</samp></td></tr>
+<tr><td>3</td><td><samp>CO2=340 kmol/h</samp> <samp>O2=112 kmol/h</samp> <samp>N2=2528 kmol/h</samp> <samp>H2O=504 kmol/h</samp> <samp>ns=2980 kmol/h</samp></td></tr>
+<tr><td>4</td><td><samp>Humos humedos:</samp> <samp>CO2=9.7589 %</samp> <samp>O2=3.2147 %</samp> <samp>N2=72.5603 %</samp> <samp>H2O=14.4661 %</samp></td></tr>
+<tr><td>5</td><td><samp>nh=3484 kmol/h</samp> <samp>Vhum=199582 m3/h</samp> <samp>Vcn=78085.9 m3/h</samp> <samp>H2O/sec=0.169128</samp> <samp>Trocio=53.4983 C</samp> <samp>N2/aire=0.77451</samp></td></tr>
+<tr><td>6</td><td><samp>Hcomb=0 MJ/h</samp> <samp>Haire=4773.82 MJ/h</samp> <samp>Hrx=-228979 MJ/h</samp> <samp>Hhum=44657.4 MJ/h</samp> <samp>Q=-1.89096e+08 kJ/h</samp> <samp>Qd=-4.53829e+09 kJ/d</samp></td></tr>
+<tr><td>7</td><td><samp>Secos % masa:</samp> <samp>CO2=16.741 %m</samp> <samp>O2=4.00976 %m</samp> <samp>N2=79.2493 %m</samp></td></tr>
+<tr><td>8</td><td><samp>na=3200 kmol/h</samp> <samp>H2Oa=64 kmol/h</samp> <samp>Tc=25 C</samp> <samp>Ta=75 C</samp> <samp>Th=425 C</samp> <samp>P=101.325 kPa</samp></td></tr>
+</tbody></table></div>
+<p>Para el procedimiento: O2t = 0.6·5 + 0.4·6.5 = 5.6 mol/mol de gas, aire seco = 1.2·560/0.21 = 3200 kmol/h y agua del aire = 0.02·3200 = 64 kmol/h. Q = 44657.4 − 228979 − 0 − 4773.82 = −189096 MJ/h: el horno entrega 189 GJ/h.</p></div>
+<div class="sub" id="s11-5"><h3><span class="num">11.5</span>Ejemplos de la Guía 3</h3>
+<div class="tbl"><table>
+<thead><tr><th>Ej.</th><th>Teclas</th><th>Resultados</th></tr></thead>
+<tbody>
+<tr><td>3-2</td><td>4 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 1 · 90 · 2 · 8 · 21 · <kbd class="exe">EXE</kbd> · 3 · 1 · <kbd class="exe">EXE</kbd> · 2 · 16 · 130 · 2 · 2 · <kbd class="exe">EXE</kbd> · 300</td><td><samp>exc=17.0766 %</samp> (<samp>exc2=58.3077 %</samp>), <samp>Q=-31115.1 kJ</samp> por m³ de gas</td></tr>
+<tr><td>3-3</td><td>4 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 2 · 84 · 14.5 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 1 · 0.5 · 3 · 3.785 · 0.875 · 130 · 2.21 · 2 · 43.6 · <kbd class="exe">EXE</kbd> · 20 · 75 · 2 · 1.5 · <kbd class="exe">EXE</kbd> · 200</td><td>Por galón: <samp>Vaire=58.2973 m3</samp>, <samp>Q=-125833 kJ</samp>, <samp>Trocio=50.485 C</samp></td></tr>
+<tr><td>3-4</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 2 · 85 · 14 · 1 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 1 · 10 · 98 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 15 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 0.015 · <kbd class="exe">EXE</kbd> · 800</td><td><samp>O2t=103.08 kmol/h</samp>, <samp>Vaire=14016.8 m3/h</samp>, <samp>Q=-27903.2 MJ/h</samp></td></tr>
+<tr><td>3-6</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 1 · 65 · 20 · <kbd class="exe">EXE</kbd> · 3 · 50 · 40 · <kbd class="exe">EXE</kbd> · 10 · <kbd class="exe">EXE</kbd> · 2 · 1 · <kbd class="exe">EXE</kbd> · 450</td><td><samp>Vaire=327.442 m3/h</samp>, <samp>H2O/sec=0.210274</samp>, <samp>Q=-802770 kJ/h</samp></td></tr>
+<tr><td>3-8</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 2 · 92 · <kbd class="exe">EXE</kbd> · 8 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 2 · 500 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 10 · 60 · 2 · 1.5 · <kbd class="exe">EXE</kbd> · 950</td><td><samp>Vaire=5386.11 m3/h</samp>, <samp>H2O=1.49054 %</samp> (húmedo), <samp>Q=-8.87558e+06 kJ/h</samp></td></tr>
+<tr><td>3-10</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 2 · 85 · 10 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 2 · 4000/24 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 25 · 20 · 2 · 2 · <kbd class="exe">EXE</kbd> · 900</td><td><samp>Vaire=2327.26 m3/h</samp>, N2 74.2479 % húmedo, <samp>Qd=-8.70968e+07 kJ/d</samp></td></tr>
+<tr><td>EE2 602</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 3 · 90 · 21 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 25 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 30 · 70 · <kbd class="exe">EXE</kbd> · 0.02 · <kbd class="exe">EXE</kbd> · 500</td><td><samp>O2t=112.5 kmol/h</samp>, <samp>Vaire=20001.1 m3/h</samp>, <samp>O2=33.75 kmol/h</samp> (página 3), <samp>Vhum=48077.8 m3/h</samp>, <samp>Q=-35337.4 MJ/h</samp></td></tr>
+<tr><td>EE2 606</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 1 · 90 · 21 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 20 · <kbd class="exe">EXE</kbd> · 3 · 6022 · 70 · <kbd class="exe">EXE</kbd> · 0.02 · <kbd class="exe">EXE</kbd> · 500</td><td>Aire por volumen: <samp>exc=22.3151 %</samp>, <samp>O2=8.03342 kmol/h</samp> (página 3), <samp>Vcn=5241.81 m3/h</samp>, <samp>Q=-11146.5 MJ/h</samp></td></tr>
+<tr><td>EE2 618</td><td><kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 2 · 80 · 1 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 1887 · 50 · <kbd class="exe">EXE</kbd> · 20 · <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · 0.0204 · <kbd class="exe">EXE</kbd> · 800</td><td><samp>O2t=6038.4 kmol/h</samp>, <samp>Vaire=861356 m3/h</samp>, <samp>Q=-1.4787e+06 MJ/h</samp>, <samp>H2O/sec=0.187912</samp>, <samp>Vhum=3.333e+06 m3/h</samp></td></tr>
+</tbody></table></div>
+<p>Los diez ejercicios, con todas sus respuestas, están en <code>docs/hojas/combus.md</code>.</p></div>
+<div class="sub" id="s11-6"><h3><span class="num">11.6</span>Notas</h3>
+<ul><li><strong>Sin respuestas oficiales:</strong> la Guía 3 no trae respuestas. Los valores salen de las tablas del curso y los comprueba <code>pc/refcmb.py</code>, un cálculo independiente.</li><li><strong>Solución oficial del EE2 2026-1 (618):</strong> coinciden O2t, los kmol de humos, los % secos y Q (−1 478 704.05 contra −1 478 704.27 MJ/h). <samp>Vaire</samp> y <samp>Vhum</samp> difieren en la quinta cifra por R: la solución usa 0.082057 atm·m³/kmol·K y redondea V̂ a 88.06; el programa, 8.314 kJ/kmol·K. El % en masa de la solución usa M 44, 32 y 28.</li><li><strong>G3-2:</strong> "16 m³ de aire por m³ de gas" con cada volumen a su T da 17.08 % de exceso; a las mismas condiciones sería 58.31 % (<samp>exc2</samp>).</li><li><strong>"1.5 % de humedad"</strong> se toma como % en volumen.</li><li><strong>Sin PCS ni ΔHf del combustible</strong> (análisis en masa): los elementos valen 0. Con PCS dado (3-3), usa <samp>Hrx</samp> 2.</li><li><strong>Aire bajo 25 °C</strong> (3-10, a 20 °C): ∫cp de B2, y Haire sale negativo.</li><li><strong>B3 contra B2:</strong> las columnas C2H6 y C4H10 de B3 se apartan hasta 0.12 kJ/mol de la integral de B2; manda B3.</li><li><strong>EE2 606:</strong> "6022 m³ de aire húmedo/h" es el aire total a Ta: <samp>Aire</samp> 3.</li><li><strong>Errores:</strong> <samp>suma &gt; 100 %</samp> · <samp>no quema</samp> · <samp>falta aire</samp> · <samp>falta V comb</samp> (Vaire/Vc con base en masa) · <samp>sin cp C8H18</samp> · <samp>Pv&gt;=P</samp>. Sobre 1500 °C aparece <samp>AVISO: extrapolado</samp>.</li></ul></div>
+</section>
+<section id="s12">
+<h2><span class="num">12</span><span><code>bombeo</code>: pérdidas de carga y potencia de una bomba</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>BOMBEO.py</code> → <kbd>F1</kbd> (RUN). Resuelve los problemas de la Guía 5 y el ejercicio individual del LB5 con el formulario de Fluidos y las tablas <kbd>F1</kbd> y F2.</p>
+<div class="sub" id="s12-1"><h3><span class="num">12.1</span>Qué calcula</h3>
+<ul><li><strong>Pérdidas por tramo</strong> (hasta 3, cada uno con su diámetro, material, largo y accesorios):
+<ul><li>Ftub = f·v²/2g·L/D y Facc = fT·v²/2g·ΣLeq/D.</li><li>f: 64/Re en laminar y Swamee–Jain en turbulento.</li><li>fT: 16/Re en laminar y 0.25/[log(1/(3.7·D/ε))]² en turbulento.</li></ul></li><li><strong>Cambios de sección:</strong>
+<ul><li>Salida de tanque: Kc = 0.5. Entrada a tanque: Ke = 1.</li><li>Conexiones de la bomba de diámetro d: Kc = 0.5[1 − (d/D)²] y Ke = [1 − (d/D)²]², sobre v²/2g de la velocidad mayor.</li></ul></li><li><strong>Bomba:</strong>
+<ul><li>hB = Δz + Δv²/2g + ΔP/ρg + ΣF.</li><li>W = hB·V·ρ·g/η, en kW y en HP (g = 9.81, 1 HP = 0.7457 kW).</li><li>También da la potencia con fluido ideal (ΣF = 0) y la presión que marca un manómetro con la bomba parada.</li></ul></li><li><strong>Valores fijos (Mott):</strong> F.3 y F.4 no están en el material del curso.
+<ul><li>Rugosidad: acero comercial 0.046 mm, galvanizado 0.15 mm, plástico 0.0175 mm.</li><li>Leq/D: compuerta 8, globo 340, retención 100, codo 90 30, codo de radio largo 20, T como codo 60.</li></ul></li></ul></div>
+<div class="sub" id="s12-2"><h3><span class="num">12.2</span>Pantallas en orden</h3>
+<ol><li><strong>Fluido [1]:</strong>
+<ul><li>1 = tabla <kbd>F1</kbd> (<samp>Liquido</samp> y <samp>T C</samp>, interpolada en T).</li><li>2 = a mano (<samp>rho kg/m3</samp> y <samp>eta mPa s</samp>).</li></ul></li><li><strong>Caudal [4]:</strong> 1 L/s · 2 L/min · 3 L/h · 4 m3/h · 5 m3/s · 6 velocidad media (<samp>v m/s</samp>).</li><li><strong>Tramos [1]:</strong> con 2 o 3, cada pregunta del tramo lleva su número (<samp>Diametro2</samp>, <samp>L2 m</samp>…).</li><li><strong>Diametro [1]:</strong>
+<ul><li>1 = DN y cédula de F2 (<samp>DN pulg</samp>; <span class="v">1.5</span> es 1½").</li><li>2 = DI en mm.</li><li>3 = DI que da la velocidad: pide <samp>v m/s</samp> y necesita V como dato.</li></ul></li><li><strong>Material [1]</strong> y <strong>L m</strong>.</li><li><strong>Accesorios:</strong> cuántos de cada uno, y <samp>otro Leq/D</samp> para uno que da el enunciado (la válvula de aguja de 5-6: 84).</li><li><strong>Sale de [1]:</strong>
+<ul><li>1 = tanque con Kc = 0.5.</li><li>2 = tanque sin contracción.</li><li>3 = tubería (v1 = v).</li></ul></li><li><strong>Llega a [1]:</strong>
+<ul><li>1 = tanque con Ke = 1.</li><li>2 = descarga libre o punto de la tubería (v2 = v).</li><li>3 = tanque sin expansión.</li></ul></li><li><strong>conex bomba mm [0]:</strong> diámetro de las conexiones de la bomba. 0 = sin conexiones.</li><li><strong>z1, P1, z2, P2:</strong> <samp>Unidad P</samp> se elige una vez por ejecución (bar por defecto); para cambiarla, 9 y volver a abrir <code>bombeo</code>. Las dos presiones son manométricas o las dos absolutas; el vacío es negativo.</li><li><strong>Efic %</strong> y <strong>Manometro [1]:</strong> con 2 pide <samp>z manom m</samp>.</li></ol></div>
+<div class="sub" id="s12-3"><h3><span class="num">12.3</span>Resultados</h3>
+<ul><li><strong>Página 1:</strong> <samp>SF</samp> (pérdida total), <samp>W</samp> en kW y en HP, <samp>hB</samp>, <samp>Re</samp> con el régimen (<samp>lam</samp> &lt; 2100, <samp>turb</samp> &gt; 4000, <samp>trans</samp> entre ambos) y <samp>f</samp>.</li><li><strong>Página 2:</strong> <samp>V</samp> en m3/h y, por tramo, <samp>D</samp> en mm, <samp>v</samp>, <samp>fT</samp>, <samp>Ftub</samp> y <samp>Facc</samp>.</li><li><strong>Página 3:</strong> <samp>Fc</samp> y <samp>Fe</samp> (salida, entrada y conexiones), <samp>Wid</samp> (potencia con fluido ideal, con la misma eficiencia), <samp>dW</samp> (% de W que se va en pérdidas) y <samp>Pman</samp>.</li><li><strong>Al final:</strong> el eco ρ, η, z2 − z1, P2 − P1 y la eficiencia.</li></ul></div>
+<div class="sub" id="s12-4"><h3><span class="num">12.4</span>Recorrido paso a paso: Guía 5-1</h3>
+<p>Benceno a 20 °C (<kbd>F1</kbd>), 600 L/min, DN 3" #40 de acero comercial.</p>
+<ul><li>L = 5 + 15 + 8 m. Accesorios: 2 compuertas, 1 globo, 2 retenciones y 1 codo.</li><li>Sale del tanque A (1 bar) y entra al B (3 bar), 20 m más arriba. Eficiencia del 60 %.</li></ul>
+<p>Teclas: <samp class="w">1 · 5 · EXE · 2 · 600 · EXE · EXE · 3 · EXE · EXE · 5+15+8 · 2 · 1 · 2 · 1 · EXE · EXE · EXE · EXE · EXE · EXE · EXE · EXE · 1 · 20 · 3 · 60 · EXE</samp></p>
+<div class="screen"><pre class="lcd">Fluido
+1 tabla F1
+2 a mano
+Fluido[1]?1
+1 agua
+2 aceite lubric
+3 etanol
+4 metanol
+0 opciones 5-8
+Liquido[1]?5
+T C[20]?
+1 L/s
+2 L/min
+3 L/h
+4 m3/h
+0 opciones 5-6
+Caudal[4]?2
+V L/min?600
+Tramos[1]?
+Diametro
+1 DN y cedula
+2 DI mm
+3 DI de V y v
+Diametro[1]?
+DN pulg?3
+cedula[40]?</pre></div>
+<p>Material (<kbd class="exe">EXE</kbd>: acero comercial), <samp>L m?5+15+8</samp> y los accesorios (<samp>compuerta[0]?2</samp>, <samp>globo[0]?1</samp>, <samp>retencion[0]?2</samp>, <samp>codo 90[0]?1</samp> y <kbd class="exe">EXE</kbd> en los otros tres). Luego <samp>Sale de</samp>, <samp>Llega a</samp>, <samp>conex bomba mm</samp> y <samp>z1</samp> con <kbd class="exe">EXE</kbd>, <samp>Unidad P</samp> con <kbd class="exe">EXE</kbd> (bar), <samp>P1 bar[0]?1</samp>, <samp>z2 m[0]?20</samp>, <samp>P2 bar[0]?3</samp>, <samp>Efic %[100]?60</samp> y <samp>Manometro</samp> con <kbd class="exe">EXE</kbd>:</p>
+<div class="screen"><pre class="lcd">SF=4.16132 m
+W=6.80571 kW
+W=9.12661 HP
+hB=47.3551 m
+Re=220266 turb
+f=0.0192441
+EXE&gt;
+V=36 m3/h
+D=77.93 mm
+v=2.09653 m/s
+fT=0.017339
+Ftub=1.54901 m
+Facc=2.27628 m
+EXE&gt;
+Fc=0.112014 m
+Fe=0.224028 m
+Wid=6.20766 kW
+dW=8.78748 %
+rho=879 kg/m3
+eta=0.000652 Pa s</pre></div>
+<ul><li>a) ΣF = 4.16 m.</li><li>b) W = 6.81 kW = 9.13 HP.</li><li>c) Con fluido ideal, W = 6.21 kW: la fricción se lleva el 8.8 % de la potencia.</li></ul></div>
+<div class="sub" id="s12-5"><h3><span class="num">12.5</span>Ejemplos de la Guía 5</h3>
+<p>Las teclas de los ocho problemas, con sus respuestas, están en <code>docs/hojas/lb5.md</code> (sección 2). <code>tests/test_lb5.py</code> las corre tal como están escritas y compara cada respuesta con <code>pc/refflu.py</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Prob.</th><th>Fluido</th><th>Respuestas</th></tr></thead>
+<tbody>
+<tr><td>5-1</td><td>Benceno (<kbd>F1</kbd>)</td><td>SF 4.16132 m · W 6.80571 kW (9.12661 HP) · Wid 6.20766 kW</td></tr>
+<tr><td>5-2</td><td>Ácido acético (a mano)</td><td>Re 140750 (turbulento) · SF 5.31507 m · W 5.02864 kW</td></tr>
+<tr><td>5-3</td><td>Nitrotolueno (a mano), v = 1.69 m/s</td><td>V 49.9679 m3/h · SF 9.53887 m · W 19.0222 kW</td></tr>
+<tr><td>5-4</td><td>Kerosene (<kbd>F1</kbd>)</td><td>SF 12.9093 m · W 25.2195 kW</td></tr>
+<tr><td>5-5</td><td>Leche (a mano), D de V y v</td><td>D 35.6825 mm · Re 87931.8 · f 0.023554 · SF 48.4645 m · W 103.498 kW</td></tr>
+<tr><td>5-6</td><td>Aceite de palma (a mano), aguja Leq/D 84</td><td>SF 29.0246 m · W 4.7623 kW</td></tr>
+<tr><td>5-7</td><td>Agua (<kbd>F1</kbd>), v = 1.5 m/s</td><td>SF 4.61139 m · W 0.88194 kW (1.1827 HP)</td></tr>
+<tr><td>5-8</td><td>Etilenglicol a 40 °C (<kbd>F1</kbd>)</td><td>SF 4.44288 m · W 7.45975 kW · Pman 6.86328 bar</td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s12-6"><h3><span class="num">12.6</span>Notas</h3>
+<ul><li><strong>Sin respuestas oficiales:</strong> la Guía 5 no las trae. La referencia es <code>pc/refflu.py</code>, que no usa nada de la calculadora.</li><li><strong>Supuestos de lectura de las figuras</strong> (descarga libre o sumergida, contracciones, cotas): en <code>docs/hojas/lb5.md</code> y <code>docs/calibracion.md</code>.</li><li><strong><samp>no esta en F2</samp>:</strong> esa cédula no existe para ese DN (por ejemplo, 3" #30). El programa vuelve a pedir DN y cédula.</li><li><strong><samp>dato: V, no v</samp>:</strong> con la velocidad como dato no se puede despejar el diámetro. Elige DN y cédula o DI.</li><li><strong><samp>FUERA TABLA: T</samp>:</strong> la T está fuera de <kbd>F1</kbd> para ese líquido. <kbd class="exe">EXE</kbd> la corrige y 2 extrapola.</li></ul></div>
+</section>
+<section id="s13">
+<h2><span class="num">13</span><span><code>perdida</code>: informe del LB5</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>PERDIDA.py</code> → <kbd>F1</kbd> (RUN). Da una fila de la tabla del informe del LB5 (pérdidas de carga distribuidas) por cada lectura. En el laboratorio solo se usa la calculadora.</p>
+<div class="sub" id="s13-1"><h3><span class="num">13.1</span>Qué calcula</h3>
+<ul><li><strong>Velocidad y régimen:</strong> v = 4V/(π·D²) y Re = ρ·v·D/η, con ρ y η del agua de <kbd>F1</kbd> a la T medida.</li><li><strong>Vía teórica:</strong>
+<ul><li>f con Swamee–Jain (64/Re si Re &lt; 2100). ε del plástico = 0.0000175 m, de la hoja de datos.</li><li>G = f·v²/(2·g·D).</li></ul></li><li><strong>Vía experimental:</strong>
+<ul><li>G = 12.577·Δh/L, con Δh en m de Hg, o G = 0.102·ΔP/L, con ΔP en kPa.</li><li>f = G·2·g·D/v².</li></ul></li></ul></div>
+<div class="sub" id="s13-2"><h3><span class="num">13.2</span>Pantallas en orden</h3>
+<ol><li><strong>Datos fijos</strong> (una vez):
+<ul><li><samp>L m</samp> y <samp>T C</samp> del agua.</li><li><samp>Lectura [1]</samp>: 1 = Δh en mm de Hg · 2 = ΔP en kPa.</li><li><samp>Material [3]</samp>: <kbd class="exe">EXE</kbd> = plástico.</li><li>Luego muestra ρ y η.</li></ul></li><li><strong>D [1]:</strong>
+<ul><li>1 = 16 mm · 2 = 10 mm · 3 = otro D en mm.</li><li>4 = volver a pedir los datos fijos (por ejemplo, si cambió la T).</li></ul></li><li><strong>V m3/h</strong> (la del rotámetro) y la lectura: <samp>dh mm Hg</samp> o <samp>dP kPa</samp>.</li><li><strong>Fin:</strong> <kbd class="exe">EXE</kbd> pasa a la lectura siguiente con los mismos datos fijos. El menú <samp>D</samp> recuerda el último diámetro, y 9 sale.</li></ol></div>
+<div class="sub" id="s13-3"><h3><span class="num">13.3</span>Resultados</h3>
+<p>Salen en el orden de las columnas de la tabla del informe:</p>
+<ul><li>Página 1: <samp>D</samp> (m), <samp>V</samp> (m3/s), <samp>v</samp>, <samp>Re</samp> con el régimen, la lectura (<samp>dh</samp> en m o <samp>dP</samp> en kPa) y <samp>Gteo</samp>.</li><li>Página 2: <samp>Gexp</samp>, <samp>fteo</samp>, <samp>fexp</samp> y <samp>dif f</samp>, que es (fexp − fteo)/fteo en %.</li></ul></div>
+<div class="sub" id="s13-4"><h3><span class="num">13.4</span>Recorrido paso a paso: una lectura</h3>
+<p>Ejemplo inventado, para comprobar la calculadora: L = 2 m, agua a 20 °C, D = 16 mm, 1.2 m³/h y Δh = 35 mm de Hg.</p>
+<p>Teclas: <samp class="w">2 · 20 · EXE · EXE · EXE · EXE · 1.2 · 35</samp></p>
+<div class="screen"><pre class="lcd">L m?2
+T C[20]?20
+Lectura
+1 dh mm Hg
+2 dP kPa
+Lectura[1]?
+Material
+1 acero comercial
+2 galvanizado
+3 plastico LB5
+4 eps mm
+Material[3]?
+rho=998 kg/m3
+eta=0.001 Pa s
+EXE&gt;
+D
+1 16 mm
+2 10 mm
+3 otro D mm
+4 datos fijos
+D[1]?
+V m3/h?1.2
+dh mm Hg?35
+D=0.016 m
+V=0.000333333 m3/s
+v=1.65786 m/s
+Re=26472.8 turb
+dh=0.035 m
+Gteo=0.235651
+EXE&gt;
+Gexp=0.220098
+fteo=0.0269147
+fexp=0.0251383
+dif f=-6.60007 %
+Fin: EXE otra vez
+9 salir
+Fin[1]?</pre></div>
+<p>La siguiente lectura con el mismo diámetro es <kbd class="exe">EXE</kbd> · <kbd class="exe">EXE</kbd> · V · Δh. Para pasar a 10 mm: <kbd class="exe">EXE</kbd> · 2 · V · Δh.</p>
+<p><code>docs/hojas/lb5.md</code> trae una tabla de ejemplo de tres filas y el cálculo de una línea paso a paso, como lo pide el informe.</p></div>
+</section>
+<section id="s14">
+<h2><span class="num">14</span><span><code>intercam</code>: intercambiadores de calor</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>INTERCAM.py</code> → <kbd>F1</kbd> (RUN). Resuelve los intercambiadores de la Guía 4 (7 a 12) y los cálculos del informe del LB4.</p>
+<div class="sub" id="s14-1"><h3><span class="num">14.1</span>Qué calcula</h3>
+<ul><li><strong>Calor de cada corriente:</strong>
+<ul><li>Líquido: q = ṁ·cp·ΔT.</li><li>Vapor de agua que se condensa o hierve: q = ṁ·(x1 − x2)·hfg, con hfg de A.4 (por T) o A.5 (por P), o tecleado.</li></ul></li><li><strong>Pérdidas:</strong> con las dos corrientes completas, qcal − qfria. Con una incógnita, un % del calor que cede la caliente.</li><li><strong>Incógnita:</strong> un caudal, una T de salida (en el vapor, su x de salida) o los dos caudales a partir de q = U·A·ΔTML.</li><li><strong>ΔTML</strong> en contracorriente o en paralelo:
+<ul><li>Contracorriente: ΔT1 = Thi − Tco y ΔT2 = Tho − Tci.</li><li>Paralelo: ΔT1 = Thi − Tci y ΔT2 = Tho − Tco.</li></ul></li><li><strong>Área o coeficiente:</strong> A = q/(U·ΔTML) o U = q/(A·ΔTML), con el calor que cruza el tubo: el de la fría, el de la caliente o el promedio (LB4). Con N tubos y su diámetro, L = A/(N·π·D).</li></ul></div>
+<div class="sub" id="s14-2"><h3><span class="num">14.2</span>Pantallas en orden</h3>
+<ol><li><strong>q en [1]:</strong> 1 = kW · 2 = kJ/h. Se pregunta una vez por ejecución: para cambiarla, sal con 9 y vuelve a abrir.</li><li><strong>Flujo [1]:</strong> 1 = contracorriente · 2 = paralelo.</li><li><strong>Incognita [1]</strong>, en dos páginas (<samp>0 opciones 5-6</samp>):
+<ul><li>1 = ninguna: las dos corrientes completas.</li><li>2 = caudal de la fría · 3 = caudal de la caliente.</li><li>4 = T de salida de la fría · 5 = T de salida de la caliente. Si esa corriente es vapor, da su x de salida.</li><li>6 = los dos caudales, con q = U·A·ΔTML.</li></ul></li><li><strong>Caliente [1]</strong> y luego <strong>Fria [1]:</strong>
+<ul><li>1 = líquido:
+<ul><li><samp>Caudal</samp>: 1 kg/s · 2 kg/h · 3 L/s · 4 L/h · 5 m3/h.</li><li>El caudal (<samp>m</samp> o <samp>V</samp>), y <samp>rho</samp> [1000] si es volumétrico.</li><li><samp>cp</samp> [4.18], <samp>Te</samp> y <samp>Ts</samp>.</li></ul></li><li>2 = vapor de agua:
+<ul><li><samp>Vapor</samp>: 1 por T (A.4, pide <samp>Tsat</samp>) · 2 por P (A.5, pide <samp>Unidad P</samp> [MPa] y <samp>P</samp>) · 3 a mano (<samp>Tsat</samp> y <samp>lam</samp> en kJ/kg).</li><li><samp>x entra</samp> y <samp>x sale</samp>: la caliente se condensa (1 → 0) y la fría hierve (0 → 1).</li><li>El caudal, como en el líquido.</li></ul></li><li>La incógnita no se pregunta.</li></ul></li><li><strong>perdidas % [0]:</strong> solo si hay incógnita.</li><li><strong>q tubo [1]:</strong> el calor con el que se calcula A o U. 1 = el de la fría · 2 = el de la caliente · 3 = el promedio.</li><li><strong>Area [1]:</strong> 1 = U dado: da A · 2 = A dada: da U. A acepta cuentas, como <samp>4*pi*0.025*0.625</samp>. Con la incógnita 6 se piden U y A.</li><li><strong>N tubos [0]</strong> (solo con U dado). Si es mayor que 0:
+<ul><li><samp>D [1]</samp>: 1 = DN y cédula de F2 · 2 = D en mm.</li><li>Con DN y cédula, <samp>U ref [1]</samp>: 1 = U interior · 2 = U exterior. Da también el área del otro lado.</li></ul></li></ol></div>
+<div class="sub" id="s14-3"><h3><span class="num">14.3</span>Resultados</h3>
+<ul><li><strong>Página 1:</strong>
+<ul><li>La incógnita: <samp>Ts</samp> o <samp>xs</samp>, o el caudal (<samp>V</samp> y <samp>m</samp>), y <samp>cond</samp> o <code>evap</code> si es vapor.</li><li><samp>qcal</samp> y <samp>qfria</samp>, o una sola línea <samp>q</samp> si no hay pérdidas.</li><li><samp>qperd</samp> y <samp>perd</samp> en %.</li><li><samp>qprom</samp> (con q tubo 3), <samp>DTML</samp>, y <samp>A</samp> (<samp>L</samp> y la otra área) o <samp>U</samp>.</li></ul></li><li><strong>Con q tubo 3</strong> (el LB4), <samp>qperd</samp> y <samp>perd</samp> pasan después de U y A, para que U quede en la página 1.</li><li><strong>Después, el eco:</strong> los caudales, <samp>Tsat</samp> y <samp>lam</samp> del vapor, y las T de entrada y salida.</li></ul></div>
+<div class="sub" id="s14-4"><h3><span class="num">14.4</span>Recorrido paso a paso: Guía 4-7</h3>
+<p>3 kg/s de leche (cp 3.93) se calientan de 4 a 80 °C con 0.5 kg/s de vapor saturado a 120 °C que se condensa totalmente; contracorriente; Uo = 1500 W/m²K.</p>
+<p>Teclas: <samp class="w">EXE · EXE · EXE · 2 · EXE · 120 · EXE · EXE · EXE · 0.5 · EXE · EXE · 3 · 3.93 · 4 · 80 · EXE · EXE · 1500 · EXE</samp></p>
+<div class="screen"><pre class="lcd">q en
+1 kW
+2 kJ/h
+q en[1]?
+Flujo
+1 contracorr
+2 paralelo
+Flujo[1]?
+1 ninguna
+2 caudal fria
+3 caudal cal
+4 Ts fria
+0 opciones 5-6
+Incognita[1]?
+Caliente
+1 liquido
+2 vapor agua
+Caliente[1]?2
+Vapor cal
+1 por T
+2 por P
+3 lam a mano
+Vapor cal[1]?
+Tsat cal C?120
+x entra[1]?
+x sale[0]?
+1 kg/s
+2 kg/h
+3 L/s
+4 L/h
+5 m3/h
+Caudal cal[1]?
+m cal kg/s?0.5
+Fria
+1 liquido
+2 vapor agua
+Fria[1]?
+1 kg/s
+2 kg/h
+3 L/s
+4 L/h
+5 m3/h
+Caudal fri[1]?
+m fria kg/s?3
+cp fria[4.18]?3.93
+Te fria C?4
+Ts fria C?80
+q tubo
+1 fria
+2 caliente
+3 promedio
+q tubo[1]?
+Area
+1 U dado: da A
+2 A dada: da U
+Area[1]?
+U W/m2K?1500
+N tubos[0]?
+qcal=1101.3 kW
+qfria=896.04 kW
+qperd=205.26 kW
+perd=18.638 %
+DTML=71.3809 K
+A=8.36863 m2
+EXE&gt;
+U=1500 W/m2K
+mcal=0.5 kg/s
+Tsatcal=120 C
+lamcal=2202.6 kJ/kg
+mfria=3 kg/s
+Tefria=4 C
+EXE&gt;
+Tsfria=80 C
+EXE&gt;
+Fin: EXE otra vez
+9 salir
+Fin[1]?</pre></div>
+<ul><li><strong>a)</strong> La leche recibe <samp>qfria=896.04 kW</samp>.</li><li><strong>b)</strong> El vapor entrega 0.5·2202.6 = 1101.3 kW: las pérdidas son <samp>qperd=205.26 kW</samp>, el 18.6 %.</li><li><strong>c)</strong> ΔT1 = 120 − 80 = 40 y ΔT2 = 120 − 4 = 116: <samp>DTML=71.3809 K</samp>.</li><li><strong>d)</strong> Con el calor de la leche, que va por el tubo: <samp>A=8.36863 m2</samp>.</li></ul></div>
+<div class="sub" id="s14-5"><h3><span class="num">14.5</span>Ejemplos de la Guía 4 y el LB4</h3>
+<p>Las teclas de los seis problemas y del informe del LB4, con sus respuestas y páginas, están en <code>docs/hojas/lb4.md</code>. <code>tests/test_lb4.py</code> las corre tal como están escritas y compara cada respuesta con <code>pc/refcal.py</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Prob.</th><th>Datos clave</th><th>Respuestas</th></tr></thead>
+<tbody>
+<tr><td>4-7</td><td>Vapor a 120 °C (A.4), leche por el tubo</td><td>qfria 896.04 kW · qperd 205.26 kW · DTML 71.3809 K · A 8.36863 m²</td></tr>
+<tr><td>4-8</td><td>31 tubos DN 2" #40, Ui = 2570, incógnita Ts fría</td><td>Tsfria 17.4518 °C · DTML 46.2619 K · Ao 2.20892 m² · L 0.375954 m; en paralelo DTML 45.5219 K y L 0.382066 m</td></tr>
+<tr><td>4-9</td><td>Vapor a 50 °C con x = 0.93, U·A = 2400·42</td><td>q 2747.08 kW · Vfria 73.0218 L/s · cond 1.15293 kg/s</td></tr>
+<tr><td>4-10</td><td>230 y 200 L/h, 4 tubos de 2.5 cm × 62.5 cm, q en kJ/h</td><td>qperd 342.76 kJ/h · DTML 17.3992 K · Uo 422.119 W/m²K</td></tr>
+<tr><td>4-11</td><td>Vapor a 0.20 MPa (A.5), aceite 20 m³/h, tubo de 0.120 m</td><td>qperd 177.142 kW · DTML 73.423 K · A 1.00887 m² · L 2.67611 m</td></tr>
+<tr><td>4-12</td><td>Vapor a 175 °C, néctar en L/h, 10 % de pérdidas</td><td>qperd 50810 kJ/h · Vfria 2251.22 L/h · DTML 128.381 K · Ui 2198.74 W/m²K</td></tr>
+<tr><td>LB4</td><td>Datos de la guía, Am = 0.0698 m², q promedio</td><td>Paralelo: U 9290.24 W/m²K; contracorriente: U 6830.97 W/m²K</td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s14-6"><h3><span class="num">14.6</span>Notas</h3>
+<ul><li><strong>Sin respuestas oficiales:</strong> la Guía 4 no las trae. La referencia es <code>pc/refcal.py</code>, que no usa nada de la calculadora.</li><li><strong>Qué calor usar para A o U:</strong> el que cruza el tubo. En 4-7 la leche va por el tubo y el vapor por el anular; en 4-10 y 4-12 el fluido caliente va por los tubos; el LB4 pide el promedio. Las lecturas de cada enunciado están en <code>docs/hojas/lb4.md</code> y <code>docs/calibracion.md</code>.</li><li><strong><samp>no esta en F2</samp>:</strong> esa cédula no existe para ese DN. El programa vuelve a pedir DN y cédula.</li><li><strong><samp>FUERA TABLA: T cal</samp>:</strong> la T o la P del vapor está fuera de A.4 o A.5. <kbd class="exe">EXE</kbd> la corrige y 2 extrapola.</li><li><strong><samp>ERROR: dT1*dT2&lt;=0</samp>:</strong> las temperaturas se cruzan (por ejemplo, en paralelo la fría no puede salir más caliente que la caliente). Revisa el flujo y las T. <samp>ERROR: DTML&lt;=0</samp>: la caliente está más fría que la fría.</li></ul></div>
+</section>
+<section id="s15">
+<h2><span class="num">15</span><span><code>pared</code>: paredes en serie</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>PARED.py</code> → <kbd>F1</kbd> (RUN). Resuelve las paredes planas, cilíndricas y esféricas de la Guía 4 (1 a 6).</p>
+<div class="sub" id="s15-1"><h3><span class="num">15.1</span>Qué calcula</h3>
+<ul><li><strong>Resistencias en serie</strong> (formulario de transferencia de calor), hasta 6 capas desde adentro:
+<ul><li>Plana: R = e/(k·A).</li><li>Cilindro: R = e/(k·A_ML), con A_ML = 2π·L·(r2 − r1)/ln(r2/r1).</li><li>Esfera: R = e/(k·A_MG), con A_MG = 4π·r1·r2. Con una fracción (0.5 = semiesfera) todas las áreas se multiplican por ella.</li><li>Convección: R = 1/(h·A) con el área de esa superficie. Con h = 0 no hay resistencia: la T dada es la de la superficie.</li></ul></li><li><strong>q = (Ti − To)/ΣR</strong>, U = 1/(A·ΣR) (en el cilindro y la esfera, Ui y Uo), la T de cada superficie y el % de cada resistencia.</li><li><strong>k de las tablas</strong> C1 (12 materiales de la Guía 4 y aislantes comunes) y C2 (9 metales), como dice la nota 1 de la Guía 4: a la T media de la capa (se itera hasta que la k y las T coinciden), la t más cercana a esa T media, o a una T que se teclea.</li><li><strong>Cambio de fase adentro:</strong> agua por T (A.4) o por P (A.5), o R-134a por T (A.11). La T de adentro es la de saturación y ṁ = q·3.6/hfg en kg/h.</li><li><strong>Al repetir,</strong> <samp>dq</samp> da la variación % de q contra la corrida anterior (4-1 d y 4-5 d).</li></ul></div>
+<div class="sub" id="s15-2"><h3><span class="num">15.2</span>Pantallas en orden</h3>
+<ol><li><strong>q en [1]:</strong> 1 = W · 2 = kW · 3 = kJ/h. Se pregunta una vez por ejecución.</li><li><strong>Geometria [1]:</strong>
+<ul><li>1 = plana: <samp>A m2</samp> [1]. Acepta cuentas, como <span class="v">4*6*2.5+6*6</span>.</li><li>2 = cilindro: <samp>L m</samp> e <samp>Interior [1]</samp>: 1 = <samp>D int mm</samp> · 2 = DN y cédula de F2. Con DN y cédula, la pared del tubo es la capa 1 y su espesor sale de F2.</li><li>3 = esfera: <samp>fraccion</samp> [1] y <samp>D int mm</samp>.</li></ul></li><li><strong>N capas [1]:</strong> hasta 6, desde adentro. Por cada capa:
+<ul><li><samp>Capa N [1]</samp>: 1 = k a mano (<samp>kN W/mK</samp>) · 2 = tabla C1 · 3 = tabla C2.</li><li>El material de la tabla, en páginas de 4 (<samp>0 opciones 5-8</samp>). El número vale aunque no esté en la página que se ve.</li><li><samp>eN mm</samp>: el espesor.</li></ul></li><li><strong>k tabla [1]</strong>, solo si alguna capa tiene k a varias T: 1 = a la T media · 2 = la más cercana · 3 = a una T dada (<samp>T kN C</samp> por capa).</li><li><strong>Cambio fase [1]:</strong> 1 = no (pide <samp>Ti C</samp>) · 2 = agua por T (<samp>Tsat C</samp>) · 3 = agua por P (<samp>Unidad P</samp> [MPa] y <samp>P</samp>) · 4 = R-134a por T (<samp>Tsat C</samp>).</li><li><strong>To C</strong>, <strong>hi W/m2K [0]</strong> y <strong>ho W/m2K [0]</strong>.</li></ol></div>
+<div class="sub" id="s15-3"><h3><span class="num">15.3</span>Resultados</h3>
+<ul><li><strong>Página 1:</strong>
+<ul><li><samp>q</samp> en la unidad elegida. Negativo: el calor entra (4-2 y 4-3).</li><li><samp>dq</samp> en % contra la corrida anterior, desde la segunda.</li><li><samp>mcond</samp> o <samp>mevap</samp> en kg/h, con cambio de fase.</li><li><samp>T0</samp> (superficie interior), <samp>T1</samp>, <samp>T2</samp>… La última es la superficie exterior. Las del medio son las interfaces.</li><li><samp>U</samp> en la plana; <samp>Ui</samp> y <samp>Uo</samp> en el cilindro y la esfera.</li></ul></li><li><strong>Después:</strong>
+<ul><li><samp>R</samp> total en K/W y el % de cada resistencia: <samp>Rhi</samp>, <samp>R1</samp>…, <samp>Rho</samp>.</li><li>El material y la <samp>k</samp> usada en cada capa.</li><li><samp>Ai</samp> y <samp>Ao</samp>, y el eco: <samp>Ti</samp>, <samp>To</samp> y <samp>hfg</samp>.</li></ul></li></ul></div>
+<div class="sub" id="s15-4"><h3><span class="num">15.4</span>Recorrido paso a paso: Guía 4-5</h3>
+<p>Tubería de acero DN 3" #80 de 20 m con vapor saturado a 120 °C, 2" de lana mineral fibrosa (k 0.0389), acero k 45, hi 1500, ho 25 y aire a 25 °C.</p>
+<p>Teclas: <samp class="w">EXE · 2 · 20 · 2 · 3 · 80 · 2 · EXE · 45 · EXE · 0.0389 · 50.8 · 2 · 120 · 25 · 1500 · 25</samp></p>
+<div class="screen"><pre class="lcd">q en
+1 W
+2 kW
+3 kJ/h
+q en[1]?
+Geometria
+1 plana
+2 cilindro
+3 esfera
+Geometria[1]?2
+L m?20
+Interior
+1 D int mm
+2 DN y cedula
+Interior[1]?2
+DN pulg?3
+cedula[40]?80
+N capas[1]?2
+Capa 1
+1 k a mano
+2 tabla C1
+3 tabla C2
+Capa 1[1]?
+k1 W/mK?45
+Capa 2
+1 k a mano
+2 tabla C1
+3 tabla C2
+Capa 2[1]?
+k2 W/mK?0.0389
+e2 mm?50.8
+Cambio fase
+1 no
+2 agua por T
+3 agua por P
+4 R134a por T
+Cambio fas[1]?2
+Tsat C?120
+To C?25
+hi W/m2K[0]?1500
+ho W/m2K[0]?25
+q=595.874 W
+mcond=0.973916 kg/h
+T0=119.914 C
+T1=119.894 C
+T2=26.9913 C
+Ui=1.35525 W/m2K
+EXE&gt;
+Uo=0.52403 W/m2K
+R=0.15943 K/W
+Rhi=0.09035 %
+R1=0.0208587 %
+R2=97.7927 %
+Rho=2.09612 %
+EXE&gt;
+k1=45 W/mK
+k2=0.0389 W/mK
+Ai=4.62819 m2
+Ao=11.9695 m2
+Ti=120 C
+To=25 C
+EXE&gt;
+hfg=2202.6 kJ/kg
+EXE&gt;
+Fin: EXE otra vez
+9 salir
+Fin[1]?</pre></div>
+<ul><li><strong>a)</strong> <samp>q=595.874 W</samp>.</li><li><strong>b)</strong> Con hfg = 2202.6 kJ/kg (A.4 a 120 °C): <samp>mcond=0.973916 kg/h</samp>.</li><li><strong>c)</strong> La superficie exterior del aislante: <samp>T2=26.9913 C</samp>.</li><li><strong>d)</strong> <kbd class="exe">EXE</kbd> en <samp>Fin[1]?</samp>, <kbd class="exe">EXE</kbd> en todo menos <samp>e2 mm[50.8]?</samp>, que pasa a 25.4. Sale <samp>q=977.4 W</samp> y <samp>dq=64.0279 %</samp>: con 1" las pérdidas suben 64 %.</li><li><strong>e)</strong> El acero es el 0.02 % de la resistencia (<samp>R1</samp>): el aislante es el 97.8 %.</li></ul></div>
+<div class="sub" id="s15-5"><h3><span class="num">15.5</span>Ejemplos de la Guía 4</h3>
+<p>Las teclas de los seis problemas, con sus respuestas y páginas, están en <code>docs/hojas/lb4.md</code>. <code>tests/test_lb4.py</code> las corre tal como están escritas y compara cada respuesta con <code>pc/refcal.py</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Prob.</th><th>Datos clave</th><th>Respuestas</th></tr></thead>
+<tbody>
+<tr><td>4-1</td><td>Pared a 1200 °C (h = 0), arcilla 15 cm y caolín 6 cm de C1 a la T media</td><td>Ts 699.77 °C sin aislamiento y 319.66 °C con aislamiento · las pérdidas bajan 61.79 %</td></tr>
+<tr><td>4-2</td><td>A = 96 m², pino, lana mineral y concreto</td><td>q −0.789747 kW · U 0.548436 W/m²K</td></tr>
+<tr><td>4-3</td><td>Tubo de Cu, D int 11.28 mm, R-134a a −12 °C (A.11), q en kJ/h</td><td>q −55.9177 kJ/h · Ui 2.73948 W/m²K · mevap 0.271749 kg/h</td></tr>
+<tr><td>4-4</td><td>Chimenea de 50 m, D int 700 mm, arcilla y concreto</td><td>q 89.2833 kW · T de la interfaz 211.721 °C</td></tr>
+<tr><td>4-5</td><td>DN 3" #80, vapor a 120 °C (A.4), 2" y 1" de aislante</td><td>q 595.874 W · mcond 0.973916 kg/h · Ts 26.9913 °C · con 1": +64.03 %</td></tr>
+<tr><td>4-6</td><td>Reactor de D int 1200 mm: cilindro, base semiesférica y tapa plana</td><td>q 2200.47, 964.83 y 400.979 W · cilindro: 199.741, 199.312 y 38.4569 °C</td></tr>
+</tbody></table></div></div>
+<div class="sub" id="s15-6"><h3><span class="num">15.6</span>Notas</h3>
+<ul><li><strong>Sin respuestas oficiales:</strong> la Guía 4 no las trae. La referencia es <code>pc/refcal.py</code>, que no usa nada de la calculadora.</li><li><strong>Qué k usar:</strong> la nota 1 de la Guía 4 permite la más cercana o la de la T media. Cambia la tercera cifra (4-1: Ts 703.521 °C con la más cercana). Las lecturas de cada enunciado (qué concreto, qué área, el 200 °C de 4-6) están en <code>docs/hojas/lb4.md</code> y <code>docs/calibracion.md</code>.</li><li><strong><samp>AVISO: extrapolado</samp>:</strong> una k salió de fuera de su tabla (el cobre a −12 °C en C2, que empieza en 0 °C) o la Tsat cayó fuera de A.4, A.5 o A.11.</li><li><strong><samp>ERROR: k&lt;=0 (tabla)</samp>:</strong> la k extrapolada no tiene sentido. Revisa las T, o usa <samp>k tabla</samp> 2 o la k a mano.</li><li><strong><samp>no esta en F2</samp>:</strong> esa cédula no existe para ese DN. Vuelve a pedir DN y cédula, con la cédula 40 entre corchetes.</li></ul></div>
+</section>
+<section id="s16">
+<h2><span class="num">16</span><span><code>util</code>: interpolación, conversiones, DTML y raíces</span></h2>
+<p><strong>Abrir:</strong> <kbd>MENU</kbd> → PYTHON → <code>UTIL.py</code> → <kbd>F1</kbd> (RUN). El menú lleva la versión en su primera línea (en lugar del título) y pregunta <samp>Util[1]?</samp>:</p>
+<div class="screen"><pre class="lcd">PI v0.10 2026-12-09
+1 interp lineal
+2 interp doble
+3 conversion
+4 DTML
+5 f(x)=0
+Util[1]?</pre></div>
+<div class="tbl"><table>
+<thead><tr><th>Opción</th><th>Pide</th><th>Da</th></tr></thead>
+<tbody>
+<tr><td>1 interp lineal</td><td><span class="v">x0</span>, <samp>y0</samp>, <span class="v">x1</span>, <samp>y1</samp>, <span class="v">x</span></td><td><samp>y</samp> = y0 + (y1 − y0)(x − x0)/(x1 − x0)</td></tr>
+<tr><td>2 interp doble</td><td><samp>P0</samp>, <samp>P1</samp>, <samp>P</samp>, <samp>T0</samp>, <samp>T1</samp>, <samp>T</samp>, <samp>y(P0,T0)</samp>, <samp>y(P0,T1)</samp>, <samp>y(P1,T0)</samp>, <samp>y(P1,T1)</samp></td><td><samp>yP0</samp> y <samp>yP1</samp> (interpola en T dentro de cada P) y luego <samp>y</samp> (interpola en P)</td></tr>
+<tr><td>3 conversion</td><td>Magnitud, unidad y <samp>valor</samp></td><td>Todas las unidades: kPa/MPa/bar/atm/mbar · kW/TR/HP · kJ/kWh</td></tr>
+<tr><td>4 DTML</td><td><samp>dT1</samp>, <samp>dT2</samp>, con el mismo signo y distintos de 0</td><td>DTML = (ΔT1 − ΔT2)/ln(ΔT1/ΔT2); si son iguales, ΔT1</td></tr>
+<tr><td>5 f(x)=0</td><td><samp>f(x)=</samp> escrita con x (por ejemplo <span class="v">x**2-2</span>), <samp>a</samp> y <samp>b</samp></td><td>Raíz entre a y b por bisección; <samp>sin raiz en [a,b]</samp> si f(a) y f(b) tienen el mismo signo o f no existe en a o en b</td></tr>
+</tbody></table></div>
+<p><strong>Notas</strong></p>
+<ul><li><strong>Inversas:</strong> para una interpolación inversa, intercambia columnas: x es la propiedad conocida.</li><li><strong>Interpolación doble:</strong> es el mismo método que usan los programas con A.13: primero en T dentro de cada bloque de presión y luego entre bloques.</li><li><strong>Datos recordados:</strong> las opciones 1, 2 y 4 recuerdan los datos entre corchetes; conversión y f(x) los piden de nuevo.</li><li><strong>Fin:</strong> aparece después de cada resultado. <kbd class="exe">EXE</kbd> vuelve a <samp>Util[1]?</samp> y 9 sale. En la conversión de presión (5 líneas) antes aparece <samp>EXE&gt;</samp>.</li><li><strong>DTML con ΔT de distinto signo o 0:</strong> el programa muestra el error y sigue. Con <kbd class="exe">EXE</kbd> · 4 los ΔT aparecen entre corchetes: <kbd class="exe">EXE</kbd> acepta el correcto y escribes el otro.
+<div class="screen"><pre class="lcd">dT1?10
+dT2?-5
+ERROR: dT1*dT2&lt;=0
+Fin: EXE otra vez
+9 salir
+Fin[1]?</pre></div></li><li><strong>f(x) mal escrita</strong> (<span class="v">x^2</span> en vez de <span class="v">x**2</span>, una expresión incompleta o una variable que no es <span class="v">x</span>): sale <samp>ERROR: …</samp>, no <samp>sin raiz</samp>. Con <kbd class="exe">EXE</kbd> · 5 la escribes de nuevo; f(x) no se recuerda.</li><li><strong><samp>sin raiz en [a,b]</samp> con una raíz que sí existe:</strong> revisa que f exista en a y en b; por ejemplo, <span class="v">ln(x)</span> necesita a &gt; 0.</li></ul>
+</section>
+<section id="s17">
+<h2><span class="num">17</span><span>En la evaluación</span></h2>
+<p><strong>Antes</strong></p>
+<ul><li>Batería con carga y programas actualizados. <code>util</code> muestra la versión en la primera línea de su menú.</li><li>Haz la comprobación de 2.4 y repasa las hojas de <code>docs/hojas/</code>. <strong><code>docs/hojas/ee1.md</code></strong> tiene las teclas de cada problema de las guías 1 y 2, y <strong><code>docs/hojas/ee2.md</code></strong> las del EE2 (Guía 2 1–16 y Guía 3), probadas una por una. Para la parte de teoría del EE2 está <strong><code>docs/hojas/ee2-teoria.md</code></strong>. Para el LB5, <strong><code>docs/hojas/lb5.md</code></strong> tiene las teclas de <code>perdida</code> (la tabla del informe) y de la Guía 5 1–8 en <code>bombeo</code>. Para el LB4 y la Guía 4, <strong><code>docs/hojas/lb4.md</code></strong>.</li></ul>
+<p><strong>Durante</strong></p>
+<ol><li><strong>Ubica en el enunciado:</strong>
+<ul><li>cómo se define el evaporador (P o T) y el estado 1;</li><li>cómo se define el condensador (P, T o T2 con s1) y el estado 3;</li><li>el tipo de ciclo y el dato de capacidad.</li></ul></li><li><strong>Mira el número antes de pulsar <kbd class="exe">EXE</kbd>.</strong> Una pulsación perdida o repetida cambia el dato: así apareció Te = −321 °C en una prueba.</li><li><strong>Copia las respuestas de la primera página y revisa el eco</strong> (Pe, Te, Pc, Tc) antes de darlas por buenas.</li><li><strong>Si sale <samp>AVISO: extrapolado</samp></strong>, revisa las entradas. Si son correctas, anota en tu desarrollo que el dato cae fuera de tabla.</li><li><strong>Anota los estados del eco</strong> (h1, s1, h2s, h3, x4): son tu procedimiento.</li><li><strong>Para preguntas encadenadas</strong> (otro η, otra capacidad), usa "otra vez" y cambia solo ese dato.</li><li><strong>Si algo se traba:</strong> <kbd>AC/ON</kbd>, <kbd>EXIT</kbd> y vuelve a abrir el programa.</li></ol>
+<p><strong>En aire (<code>psicro</code> y <code>aire</code>)</strong></p>
+<ul><li>Elige el par según lo que da el enunciado: bulbo seco y bulbo húmedo es el par 3; rocío y HR sin T es el par 5.</li><li>Revisa la unidad de P: <samp>mbar</samp> si el barómetro marca, por ejemplo, 992.0 mbar.</li><li>En <code>aire</code>, elige al abrir la unidad de tiempo que pide la pregunta (kg/h o kg/min) y usa los números de corriente de la figura.</li><li>Anota en tu hoja T, H, h y vH de cada corriente y los balances que aplicas: son tu procedimiento.</li><li>Si el enunciado da un caudal de aire húmedo (kg AH), usa <samp>mAH</samp> en la opción 2; si da m³, usa <samp>V</samp> en la corriente donde se mide.</li></ul>
+<p><strong>En secado (<code>secado</code>)</strong></p>
+<ul><li>Define primero las corrientes de aire (opción 1) y después el secador (opción 6). Las del calentador con el par 8 (<samp>T, H de A</samp>): el caudal que calcula el secador pasa al calentador y a la mezcla.</li><li>Mira si la humedad del sólido está en base húmeda (%) o seca (X, kg agua/kg sólido seco) y elige <samp>Humedad</samp> según eso.</li><li><samp>Q</samp> negativo es calor perdido. Si el secador está aislado, elige <samp>Energia</samp> 2 y <kbd class="exe">EXE</kbd> (Q = 0) para obtener la T del sólido.</li><li>Los datos aceptan cuentas: escribe <span class="v">10000/24</span> o <span class="v">2.5*100*60</span> en lugar de calcularlas aparte.</li></ul>
+<p><strong>En evaporación (<code>evap</code>)</strong></p>
+<ul><li>Marca en el enunciado qué flujos y % de sólidos se conocen; los demás van con 0 o <kbd class="exe">EXE</kbd>.</li><li>Usa el cp que dé el enunciado: de cada solución (<samp>cp</samp> 1) o del sólido (<samp>cp</samp> 2, por componentes).</li><li>Elige por P o por T según cómo venga el vapor de calefacción (2 bar → por P en bar).</li><li><samp>Qp</samp> positivo es calor perdido. Anota hF, hC, hV y λ del eco: son tu procedimiento.</li></ul>
+<p><strong>En combustión (<code>combus</code>)</strong></p>
+<ul><li>Mira si el combustible viene en % mol (gases: <samp>Comb</samp> 1) o en % en masa (<samp>Comb</samp> 2), y la base: kmol, kg, m³ o litros (galón: 3.785 L).</li><li>Por galón o por m³ de combustible, elige <samp>Tiempo</samp> 4 (lote).</li><li>Revisa cómo viene la humedad del aire: mol/mol (<samp>Hm</samp>), % en volumen (<samp>y</samp>) o HR.</li><li><samp>Q</samp> negativo es calor que entrega el horno. Anota O2t, el aire seco, los kmol de humos y los cuatro términos del balance: son tu procedimiento.</li></ul>
+<p><strong>En Rankine (<code>rankine</code>)</strong></p>
+<ul><li>Elige la unidad de P del enunciado (bar en C9, MPa en los demás) y escribe Pcald antes que Pcond.</li><li>Si piden la T de entrada a la turbina para una calidad mínima de salida, usa <samp>Turbina</samp> 3 (x4 dado).</li><li>La bomba por defecto es vf·ΔP; si la solución usa 0.001·ΔP (C13), elige <samp>Bomba</samp> 2. La diferencia es menor a 0.1 % en η.</li><li>Kg/kWh: <samp>cvWn</samp> usa la potencia neta y <samp>cvWT</samp> la de la turbina; la guía usa <samp>cvWT</samp> en C10.</li><li>Gas natural (C11 d): con η del caldero bajo 100, <kbd class="exe">EXE</kbd> en <samp>dHc kJ/mol[890.36]?</samp> toma metano; <samp>Vgas</samp> sale en la página 2.</li><li>Anota h1, h2, h3, s3, h4s y h4 del eco: son tu procedimiento.</li></ul>
+<p><strong>En fluidos (<code>bombeo</code> y <code>perdida</code>)</strong></p>
+<ul><li>En el laboratorio solo se usa la calculadora: <code>perdida</code> da cada fila de la tabla del informe en el orden de sus columnas.</li><li>Anota L y la T del agua antes de la primera lectura, y revisa ρ y η en la pantalla.</li><li>Una lectura por cálculo: <kbd class="exe">EXE</kbd> en <samp>Fin[1]?</samp> pasa a la siguiente. Para el otro diámetro, elige 2 (10 mm) en <samp>D</samp>.</li><li>En <code>bombeo</code>, marca en la figura dónde están los puntos 1 y 2: superficie de un tanque (v = 0), descarga libre (v2 = v) o punto de la tubería.</li><li>Cuenta los accesorios por tipo, en el orden en que los pide el programa: compuerta, globo, retención, codo 90, codo de radio largo, T como codo y otro Leq/D.</li><li>Si el enunciado pide "solo una contracción a la salida" o no menciona el tanque, elige <samp>Sale de</samp> 2 o <samp>Llega a</samp> 3.</li><li>Anota v, Re, f, fT, Ftub, Facc, Fc y Fe de las páginas 1 a 3: son tu procedimiento.</li></ul>
+</section>
+<section id="s18">
+<h2><span class="num">18</span><span>Solución de problemas</span></h2>
+<div class="tbl"><table>
+<thead><tr><th>Síntoma</th><th>Causa probable</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td><code>refrig</code> o <code>rankine</code> muestra <samp>sin tablas: manual</samp> al abrir</td><td>Falta <code>zt.py</code>, <code>zr.py</code> o <code>zw.py</code></td><td>Reinstala (sección 2)</td></tr>
+<tr><td><samp>ImportError</samp> o <samp class="w">no module named 'zw612'</samp> durante una consulta</td><td>Falta un archivo de tabla</td><td>Reinstala (sección 2); <code>deploy.py</code> copia los que falten</td></tr>
+<tr><td>El programa se detiene al abrir con <samp>ImportError</samp></td><td>Falta una librería <code>z*.py</code></td><td>Reinstala</td></tr>
+<tr><td><code>util</code> muestra <samp>6 salir</samp> o se cierra con un error de Python</td><td>La calculadora tiene una versión anterior a <samp>PI v0.1.1</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td><code>psicro</code> no aparece en la lista de PYTHON</td><td>La calculadora tiene una versión anterior a <samp>PI v0.2.0</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td>El menú de <code>util</code> empieza con <samp>Util</samp> y no con la versión</td><td>La calculadora tiene una versión anterior a <samp>PI v0.2.1</samp> (la versión se borraba de la pantalla)</td><td>Actualiza (sección 2)</td></tr>
+<tr><td><code>aire</code> no aparece en la lista de PYTHON</td><td>La calculadora tiene una versión anterior a <samp>PI v0.3.0</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td><samp>ERROR: falta A3</samp> en <code>aire</code></td><td>Esa corriente no está definida, o saliste con 9 y se borraron las corrientes</td><td>Defínela con la opción 1</td></tr>
+<tr><td><samp>ERROR: x fuera 0-1</samp> en <code>aire</code></td><td>La H de la mezcla no queda entre las de sus entradas</td><td>Revisa la H y el orden de las corrientes</td></tr>
+<tr><td>En <code>aire</code>, el <samp>mAS</samp> por defecto no es el del equipo</td><td>La corriente guardó el caudal de otro equipo (una corriente que se divide)</td><td>Escribe el mAS correcto, o define la parte dividida con otro número (sección 8.6)</td></tr>
+<tr><td><samp>ERROR: Tdp&gt;T</samp>, <samp>Tw&gt;T</samp> o <samp>HR&gt;100</samp> en <code>psicro</code></td><td>Datos cambiados de orden, o H mayor que la de saturación</td><td><kbd class="exe">EXE</kbd> y revisa cuál dato va primero en el par</td></tr>
+<tr><td><samp>HR=- %</samp> y <samp>AVISO: - fuera de A1</samp> en <code>psicro</code></td><td>Aire sobre 80.9 °C: A1 no tiene su Pvs</td><td>Normal; H, h y vH sí valen</td></tr>
+<tr><td><samp>dato invalido</samp></td><td>Expresión mal escrita</td><td>Vuelve a teclear</td></tr>
+<tr><td><samp>fuera de rango</samp></td><td>Valor imposible (T &lt; −273.15 °C, P ≤ 0, x fuera de 0–1…)</td><td>Revisa el signo y el punto decimal</td></tr>
+<tr><td>El menú vuelve a preguntar</td><td>Número que no está en la lista</td><td>Elige una opción de la lista</td></tr>
+<tr><td>Fin no sale con <kbd class="exe">EXE</kbd></td><td>Es a propósito</td><td>Pulsa 9</td></tr>
+<tr><td>Resultados absurdos con <samp>AVISO: extrapolado</samp></td><td>Dato fuera de tabla, a menudo por un dígito de más</td><td>Revisa el eco, elige "otra vez" y corrige</td></tr>
+<tr><td><samp>ERROR: fuera de tabl</samp></td><td>Sin cruce en A.13, por ejemplo "P de T2 y s1" con T2 fuera de la tabla</td><td>Revisa T2 y el estado 1</td></tr>
+<tr><td><samp>ERROR: dT1*dT2&lt;=0</samp> en <code>util</code></td><td>ΔT1 y ΔT2 con distinto signo, o alguno es 0</td><td><kbd class="exe">EXE</kbd> · 4 y corrige el ΔT (sección 16)</td></tr>
+<tr><td><samp>ERROR: …</samp> después de <samp>f(x)=</samp> en <code>util</code></td><td>f(x) mal escrita: <samp>^</samp> en vez de <span class="v">**</span>, o una variable distinta de <span class="v">x</span></td><td><kbd class="exe">EXE</kbd> · 5 y escríbela de nuevo</td></tr>
+<tr><td><samp>SIN MEMORIA: salir</samp> o un error raro tras mucho uso</td><td>Memoria de Python llena</td><td>Sal con 9 y vuelve a abrir el programa</td></tr>
+<tr><td><code>prop</code> no pregunta <samp>Fluido</samp></td><td>La calculadora tiene una versión anterior a <samp>PI v0.4.0</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td><code>rankine</code> no aparece en la lista de PYTHON</td><td>La calculadora tiene una versión anterior a <samp>PI v0.4.0</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td><code>secado</code> no aparece, o <code>aire</code> no ofrece los pares 7 y 8</td><td>La calculadora tiene una versión anterior a <samp>PI v0.5.0</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td><code>evap</code> no aparece en la lista de PYTHON</td><td>La calculadora tiene una versión anterior a <samp>PI v0.6.0</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td><code>combus</code> no aparece en la lista de PYTHON</td><td>La calculadora tiene una versión anterior a <samp>PI v0.7.0</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td><code>evap</code> no ofrece <samp>4 reciclo</samp>, o <code>combus</code> no ofrece <samp>3 V aire m3</samp></td><td>La calculadora tiene una versión anterior a <samp>PI v0.8.0</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td><code>bombeo</code> o <code>perdida</code> no aparecen en la lista de PYTHON</td><td>La calculadora tiene una versión anterior a <samp>PI v0.9.0</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td><code>intercam</code> o <code>pared</code> no aparecen en la lista de PYTHON</td><td>La calculadora tiene una versión anterior a <samp>PI v0.10</samp></td><td>Actualiza (sección 2)</td></tr>
+<tr><td><samp>ERROR: k&lt;=0 (tabla)</samp> en <code>pared</code></td><td>La k de C1 o C2 extrapolada a esa T da 0 o menos</td><td>Revisa las T, o usa <samp>k tabla</samp> 2 (la más cercana) o 1 k a mano (sección 15.6)</td></tr>
+<tr><td><samp>ERROR: dT1*dT2&lt;=0</samp> o <samp>ERROR: DTML&lt;=0</samp> en <code>intercam</code></td><td>Las T se cruzan con ese flujo, o la caliente y la fría están al revés</td><td>Revisa <samp>Flujo</samp> y las T (sección 14.6)</td></tr>
+<tr><td><samp>no esta en F2</samp> en <code>bombeo</code></td><td>Esa cédula no existe para ese DN (por ejemplo, 3" #30)</td><td>Escribe otra cédula; la de F2 suele ser 40 u 80</td></tr>
+<tr><td><samp>dato: V, no v</samp> en <code>bombeo</code></td><td>Se eligió <samp>DI de V y v</samp> con la velocidad como dato</td><td>Elige DN y cédula o DI en mm</td></tr>
+<tr><td><samp>FUERA TABLA: T</samp> en <code>bombeo</code> o <code>perdida</code></td><td>La T está fuera de <kbd>F1</kbd> para ese líquido</td><td><kbd class="exe">EXE</kbd> la corrige; 2 extrapola</td></tr>
+<tr><td><samp>ERROR: falta aire</samp> en <code>combus</code></td><td>El O2 del aire no alcanza (exceso negativo o demasiado CO)</td><td>Revisa <samp>exc</samp> o <samp>Vaire/Vc</samp></td></tr>
+<tr><td><samp>ERROR: H no sube</samp> en <code>secado</code></td><td>La corriente de salida no tiene más agua que la de entrada, o están al revés</td><td>Revisa <samp>aire ent</samp> y <samp>aire sal</samp></td></tr>
+<tr><td><samp>ERROR: X2&lt;0</samp> en <code>secado</code></td><td>El aire se lleva más agua de la que trae el sólido</td><td>Revisa el caudal de aire y la humedad de entrada</td></tr>
+<tr><td>La tecla <kbd>(−)</kbd> no escribe el signo</td><td>Pasa en el emulador; en la calculadora funciona</td><td>Usa la tecla de resta</td></tr>
+<tr><td>Respuesta distinta a la de la guía</td><td>Otra edición de tablas o errata</td><td>Consulta <code>docs/calibracion.md</code> o usa el modo revisar</td></tr>
+<tr><td><code>deploy.py</code>: <samp class="w">no se encontro la calculadora</samp></td><td>No está en USB Flash, o el cable solo carga</td><td>Elige <kbd>F1</kbd> (USB Flash) o prueba otro cable</td></tr>
+<tr><td><code>deploy.py</code>: <samp class="w">deploy cancelado: fallan las pruebas</samp></td><td>Un cambio rompió algo en la PC</td><td>Corre <code>.venv\Scripts\python -m pytest</code> y corrige antes de sincronizar</td></tr>
+<tr><td><code>deploy.py</code>: <samp class="w">no se pudo expulsar D:</samp></td><td>Windows no pudo quitar la unidad, por ejemplo porque un programa o una ventana del Explorador la tiene abierta</td><td>Cierra lo que use la unidad y expúlsala desde el Explorador (clic derecho → Expulsar)</td></tr>
+<tr><td>Los programas no aparecen en PYTHON</td><td>La calculadora no terminó de actualizar, o los archivos están en una carpeta</td><td>Espera tras expulsar; copia los archivos a la raíz</td></tr>
+</tbody></table></div>
+</section>
+<section id="s19">
+<h2><span class="num">19</span><span>Práctica en el emulador</span></h2>
+<p>El emulador fx-Manager PLUS corre el mismo sistema que la calculadora: los casos B1 y B6 dieron exactamente los mismos resultados.</p>
+<ul><li><strong>Cargar los programas:</strong>
+<ol><li><kbd>MENU</kbd> → MEMORY → <kbd>F3</kbd> (PC) → <kbd>F1</kbd> (IMP).</li><li>En el cuadro "Abrir", escribe la carpeta <code>dist\</code> y Enter; luego los nombres entre comillas (<code>"zt.py" "zu.py"</code>). El cuadro corta en unos 260 caracteres: importa de a 20 archivos.</li><li><kbd>F1</kbd> (SAVE) → ROOT. Si pregunta por sobrescribir, <kbd>F1</kbd> (Yes).</li><li><kbd>EXIT</kbd>.</li></ol></li><li><strong>Usar:</strong> <kbd>MENU</kbd> → PYTHON, igual que en la calculadora.</li><li><strong>Clics perdidos:</strong> el emulador puede perder clics muy rápidos. Si una pulsación no aparece en pantalla, repítela antes de seguir.</li><li><strong>Negativos:</strong> en la calculadora sirve la tecla <kbd>(−)</kbd> (comprobado el 19-oct). En el emulador no escribe nada en Python, ni siquiera con Key-Log; ahí usa la tecla de resta.</li><li><strong>Key-Log:</strong> <samp>poc/keylog/*.g1k</samp> reproduce sesiones completas sin perder teclas (File &gt; Open, KeyLog &gt; Emulator y ▶). Las pantallas esperadas de cada pausa están en el <samp>.txt</samp> del mismo nombre.
+<ul><li>Cada log empieza en la lista de PYTHON con el cursor en el primer archivo. Si el log ya estaba abierto, ciérralo (File &gt; Close) antes de abrirlo otra vez.</li><li>Si ▶ no avanza, espera unos 3 segundos y púlsalo otra vez: a veces no responde justo al llegar a una pausa.</li><li>Para el EE2, <samp>ee26evap.g1k</samp> y <samp>ee26comb.g1k</samp> resuelven los seis problemas de los EE2 2026-1 (602, 606 y 618) en dos ejecuciones. Se verificaron el 9-nov: 15/15 y 25/25 pausas, sin <samp>MemoryError</samp>.</li><li>Para el LB5, <samp>lb5bomb.g1k</samp> resuelve la Guía 5-1, 5-5 y 5-8 en una ejecución de <code>bombeo</code> (las presiones de 5-5 van en bar, la unidad de 5-1), y <samp>lb5perd.g1k</samp> corre las tres lecturas de <code>docs/hojas/lb5.md</code> en <code>perdida</code>. Se verificaron el 28-nov: 13/13 y 8/8 pausas, sin <samp>MemoryError</samp>.</li><li>Para el LB4, <samp>lb4int.g1k</samp> resuelve la Guía 4-7, la 4-8 (contracorriente y paralelo) y el informe del LB4 (paralelo y contracorriente) en una ejecución de <code>intercam</code>. Se verificó el 9-dic: 14/14 pausas, sin <samp>MemoryError</samp>.</li><li>Para la Guía 4 de paredes, <samp>lb4par.g1k</samp> resuelve la 4-1 (sin y con aislamiento) y la 4-5 (aislante de 2" y de 1") en una ejecución de <code>pared</code>. Se verificó el 10-dic: 14/14 pausas, sin <samp>MemoryError</samp>.</li><li><strong>Abrir el emulador:</strong> desde el menú Inicio. Si sale "A problem occurred while accessing the registry", se abrió el .exe sin el acceso directo.</li></ul></li></ul>
+</section>
+<section id="s20">
+<h2><span class="num">20</span><span>Documentos relacionados</span></h2>
+<ul><li><code>docs/hojas/refrig.md</code>, <code>docs/hojas/prop.md</code>, <code>docs/hojas/rankine.md</code>, <code>docs/hojas/psicro.md</code>, <code>docs/hojas/aire.md</code>, <code>docs/hojas/secado.md</code>, <code>docs/hojas/evap.md</code>, <code>docs/hojas/combus.md</code>, <code>docs/hojas/bombeo.md</code>, <code>docs/hojas/perdida.md</code>, <code>docs/hojas/intercam.md</code>, <code>docs/hojas/pared.md</code>, <code>docs/hojas/util.md</code>: hojas de una página.</li><li><code>docs/hojas/ee1.md</code>: teclas por tipo de problema para el EE1 (Guía 1 B y C, Guía 2 1–12), verificadas por <code>tests/test_ee1.py</code>.</li><li><code>docs/hojas/ee2.md</code>: teclas para el EE2 (Guía 2 1–16 y Guía 3 1–10), verificadas por <code>tests/test_ee2.py</code>.</li><li><code>docs/hojas/lb5.md</code>: teclas para el LB5 (<code>perdida</code> y la Guía 5 1–8 en <code>bombeo</code>), con el cálculo de una línea del informe y la teoría de la Guía 5, verificadas por <code>tests/test_lb5.py</code>.</li><li><code>docs/hojas/lb4.md</code>: teclas para el informe del LB4, la Guía 4 7–12 en <code>intercam</code> y la Guía 4 1–6 en <code>pared</code>, con el cálculo de una línea del informe, verificadas por <code>tests/test_lb4.py</code>.</li><li><code>docs/hojas/ee2-teoria.md</code>: repaso de teoría del EE2 (semanas 5 a 10: operaciones y procesos unitarios, aire, secado, evaporación y combustión), con los ejemplos de las diapositivas comprobados por <code>tests/test_ee2_teoria.py</code>.</li><li><code>docs/calibracion.md</code>: comparación con las respuestas de las guías y erratas de las tablas.</li><li><code>docs/poc.md</code>: prueba de plataforma y resultados en el emulador.</li><li><code>docs/evaluacion-f1.md</code>: evaluación de la fase 1 y mejoras.</li><li><code>README.md</code>: instalación y desarrollo.</li></ul>
+</section>
+  </main>
+</div>
+<footer>Versión web de <code>docs/manual.md</code> · PI v0.10 · 9-dic-2026 · Procesos Industriales 2026-2</footer>
+</body>
+</html>
